@@ -1,0 +1,33 @@
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig3_factorial.pdf}
+\caption{The factorial, the measurement-scope channel, and alert outcomes. Every
+panel uses the factorial pipeline, with 23 temporal descriptors and 200 trees,
+and none of these values is pooled with the composite results of
+Figure~\ref{fig:estimator}.
+(a)~The 32 reported differences in seconds, over all 160 events. Rows are the
+eight configurations, labelled by resampling scheme (L for the
+duration-normalised grid, A for the absolute grid), feature time axis (fT for a
+fraction of the duration, sc for elapsed seconds) and schedule (rel for 37
+fractions of each event, fix for a 60~s wall clock). Columns are the four
+estimators. Colour runs from red, where the static representation is reported as
+earlier, through cream at zero, to teal, where the temporal one is; every cell
+also carries its value, so the colour is redundant encoding.
+(b)~The same 32 differences restricted to the 74 events that reach the
+threshold, on the same colour scale. The values spread further, not less.
+(c)~Main effects of the three protocol choices on the reported difference,
+averaged over the remaining factors and shown separately for each estimator. The
+ordering of the three is not fixed, and under $E_4$ the feature time axis
+reverses sign, so the size of a preprocessing choice cannot be read off one
+estimator.
+(d)~Size-matched control. The curve is the reference distribution of the span
+under 2000 random subsets of size 74, summarised by its mean and standard
+deviation, with the dashed lines at the 95\% range. The restriction to $H$ gives
+a span beyond that range, and one subset of the 2000 reached it; the largest
+subset span was 803~s against 780~s for $H$.
+(e)~Alert outcomes under the leak-free configuration, averaged over five seeds,
+in four categories rather than three. Combining the first and third, as a
+three-way split does, counts an alarm on an event that never became untenable as
+an early warning and inflates the apparent early-alarm rate roughly threefold.}
+\label{fig:factorial}
+\end{figure}

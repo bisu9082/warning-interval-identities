@@ -1,0 +1,33 @@
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig5_simulation.pdf}
+\caption{Simulation with a known answer. The generator of
+Section~\ref{sec:mc} fixes the true conditional advantage by construction, so
+every reported value can be compared against it. The dashed vertical line in
+(a) and (b) marks the dispersion measured in the corpus, $\sigma = 0.78$.
+(a)~The four estimators and the oracle as the dispersion of the per-event time
+scale grows, with the two detectors given identical mean early leads so the true
+advantage is zero. The unclipped mean rises from $+21.7$ to $+181.0$~s while the
+oracle moves only from $+0.7$ to $+7.2$~s, and the other three estimators stay
+within a few seconds of it throughout.
+(b)~The unclipped mean under three strengths of the coupling between failure and
+event length. With failures independent of length the effect is much smaller at
+every dispersion, so dispersion alone is not sufficient. The dependence is not
+monotone in the coupling: at the strongest coupling both detectors fail on most
+long events and the difference in their late-alarm rates narrows, so the
+distortion is largest at intermediate coupling, which is the regime a usable
+detector occupies.
+(c)~Reported against true advantage at the corpus dispersion. The unclipped mean
+overstates a near-null by $+75.3$~s and understates a large true advantage by
+$17.0$~s, so its error changes sign and cannot be removed by a constant
+correction. The clipped mean errs in one direction only, understating in all
+three cases. The agreement between $E_3$ and the oracle in this panel is not a
+performance result: the oracle is defined as the mean early lead over the
+events on which a detector alarms before the reference, which is what $E_3$
+computes, so the two coincide by construction rather than by estimation.
+(d)~Equation~\eqref{eq:bias} checked against measurement at every simulated
+point across all three couplings. The identity accounts for the gap between the
+unclipped and clipped summaries to within 0.3~s over 21 points, which is
+sampling noise at these sample sizes rather than a systematic departure.}
+\label{fig:mc}
+\end{figure}

@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: >-
+  Two identities govern a reported warning interval: code, deposited results
+  and derived arrays
+message: >-
+  If you use this software or the deposited results, please cite the
+  accompanying article and this archive.
+type: software
+authors:
+  - given-names: Jeongyun
+    family-names: Kim
+    orcid: https://orcid.org/0009-0004-1377-8572
+    affiliation: >-
+      Department of Chemical and Biological Engineering, Seoul National
+      University, Seoul, Republic of Korea
+  - given-names: Doo-Hee
+    family-names: Lee
+    orcid: https://orcid.org/0000-0002-5116-2064
+    affiliation: >-
+      Department of Civil Engineering and Environmental Sciences, Korea
+      Military Academy, Seoul 01805, Republic of Korea
+  - given-names: Jin
+    family-names: Yoo
+    orcid: https://orcid.org/0000-0002-7738-8424
+    affiliation: >-
+      CBRN Defense Research Institute, Seoul, Republic of Korea
+  - given-names: Myeongsik
+    family-names: Shin
+    orcid: https://orcid.org/0009-0005-1189-4366
+    affiliation: >-
+      CBRN Defense Research Institute, Seoul, Republic of Korea
+  - given-names: Ku
+    family-names: Kang
+    orcid: https://orcid.org/0000-0001-8739-218X
+    affiliation: >-
+      CBRN Defense Research Institute, Seoul, Republic of Korea
+    email: bisu9082@mnd.go.kr
+repository-code: https://github.com/bisu9082/warning-interval-identities
+license: MIT
+version: 1.0.0
+date-released: '2026-12-05'
+keywords:
+  - early warning
+  - warning interval
+  - evaluation protocol
+  - alarm rate
+  - prognostic metrics
+  - censoring
+abstract: >-
+  Scripts, deposited result files, derived arrays and a quantity dictionary for
+  a study of how a reported warning interval depends on the estimator applied to
+  it and on the set of units it is averaged over. Two exact identities are
+  derived and checked, one attributing the difference between unclipped and
+  clipped summaries to the late-alarm rate and mean overshoot, the other
+  decomposing a reported difference into the parts contributed by units with and
+  without a reference time.

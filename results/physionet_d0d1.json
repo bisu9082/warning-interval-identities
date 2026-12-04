@@ -1,0 +1,73 @@
+{
+  "n_patients": 20335,
+  "n_sepsis": 1790,
+  "sepsis_rate": 0.08802557167445291,
+  "D0": {
+    "frac_post_event_label": 1.0,
+    "frac_post_event_clinical": 0.9988826815642458,
+    "median_headroom_h": 4.0,
+    "max_headroom_h": 4.0
+  },
+  "D1": {
+    "ICU stay length (all)": {
+      "dataset": "ICU stay length (all)",
+      "n_units": 20335,
+      "scale_min": 8.0,
+      "scale_max": 336.0,
+      "scale_median": 39.0,
+      "sd_log_scale": 0.4802779416736025,
+      "max_over_min": 42.0,
+      "iqr_ratio_q75_q25": 1.88,
+      "skew_log": -0.21055347546841224,
+      "headroom_ratio_p90_p10": 3.0555555555555554
+    },
+    "ICU stay length (sepsis only)": {
+      "dataset": "ICU stay length (sepsis only)",
+      "n_units": 1790,
+      "scale_min": 8.0,
+      "scale_max": 336.0,
+      "scale_median": 38.0,
+      "sd_log_scale": 0.969351414864488,
+      "max_over_min": 42.0,
+      "iqr_ratio_q75_q25": 4.705882352941177,
+      "skew_log": 0.0991651455586943,
+      "headroom_ratio_p90_p10": 14.010000000000014
+    },
+    "headroom after clinical onset": {
+      "dataset": "headroom after clinical onset",
+      "n_units": 1788,
+      "scale_min": 1.0,
+      "scale_max": 4.0,
+      "scale_median": 4.0,
+      "sd_log_scale": 0.19176035933106764,
+      "max_over_min": 4.0,
+      "iqr_ratio_q75_q25": 1.3333333333333333,
+      "skew_log": -1.6363659581018672,
+      "headroom_ratio_p90_p10": 1.3333333333333333
+    },
+    "time to onset (early-warning room)": {
+      "dataset": "time to onset (early-warning room)",
+      "n_units": 1790,
+      "scale_min": 6.0,
+      "scale_max": 336.0,
+      "scale_median": 34.0,
+      "sd_log_scale": 1.0901562948964274,
+      "max_over_min": 56.0,
+      "iqr_ratio_q75_q25": 5.923076923076923,
+      "skew_log": 0.000418620603099876,
+      "headroom_ratio_p90_p10": 22.833333333333332
+    }
+  },
+  "fire_reference_headroom": {
+    "dataset": "T - t_haz  (reaching FED only)",
+    "n_units": 74,
+    "scale_min": 163.0,
+    "scale_max": 14614.0,
+    "scale_median": 2045.0,
+    "sd_log_scale": 0.9039748916274023,
+    "max_over_min": 89.65644171779141,
+    "iqr_ratio_q75_q25": 2.866917626217892,
+    "skew_log": -0.2638358094936891,
+    "headroom_ratio_p90_p10": 7.665358451072739
+  }
+}

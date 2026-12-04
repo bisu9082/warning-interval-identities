@@ -1,0 +1,74 @@
+{
+  "FD001": {
+    "dataset": "C-MAPSS FD001",
+    "n_units": 100,
+    "scale_min": 128.0,
+    "scale_max": 362.0,
+    "scale_median": 199.0,
+    "sd_log_scale": 0.2121157108051187,
+    "max_over_min": 2.828125,
+    "iqr_ratio_q75_q25": 1.2951977401129944,
+    "skew_log": 0.40163670870932505,
+    "headroom_ratio_p90_p10": 1.775984506132989
+  },
+  "FD002": {
+    "dataset": "C-MAPSS FD002",
+    "n_units": 260,
+    "scale_min": 128.0,
+    "scale_max": 378.0,
+    "scale_median": 199.0,
+    "sd_log_scale": 0.2144626298657827,
+    "max_over_min": 2.953125,
+    "iqr_ratio_q75_q25": 1.3232758620689655,
+    "skew_log": 0.41119565571425426,
+    "headroom_ratio_p90_p10": 1.7603896103896106
+  },
+  "FD003": {
+    "dataset": "C-MAPSS FD003",
+    "n_units": 100,
+    "scale_min": 145.0,
+    "scale_max": 525.0,
+    "scale_median": 220.5,
+    "sd_log_scale": 0.3077575888388531,
+    "max_over_min": 3.6206896551724137,
+    "iqr_ratio_q75_q25": 1.4743083003952568,
+    "skew_log": 0.7744032796939503,
+    "headroom_ratio_p90_p10": 2.1174698795180746
+  },
+  "FD004": {
+    "dataset": "C-MAPSS FD004",
+    "n_units": 249,
+    "scale_min": 128.0,
+    "scale_max": 543.0,
+    "scale_median": 234.0,
+    "sd_log_scale": 0.2848256850925803,
+    "max_over_min": 4.2421875,
+    "iqr_ratio_q75_q25": 1.5263157894736843,
+    "skew_log": 0.23558399254770865,
+    "headroom_ratio_p90_p10": 2.1002415458937205
+  },
+  "pooled": {
+    "dataset": "C-MAPSS pooled",
+    "n_units": 709,
+    "scale_min": 128.0,
+    "scale_max": 543.0,
+    "scale_median": 207.0,
+    "sd_log_scale": 0.2666066932250239,
+    "max_over_min": 4.2421875,
+    "iqr_ratio_q75_q25": 1.430939226519337,
+    "skew_log": 0.6169287651735023,
+    "headroom_ratio_p90_p10": 1.981012658227848
+  },
+  "fire_reference": {
+    "dataset": "NIST FCD (fire, n=160)",
+    "n_units": 160,
+    "scale_min": 308.0,
+    "scale_max": 15567.0,
+    "scale_median": 2168.5,
+    "sd_log_scale": 0.7804193308765248,
+    "max_over_min": 50.54220779220779,
+    "iqr_ratio_q75_q25": 2.717047817047817,
+    "skew_log": -0.09275498453241018,
+    "headroom_ratio_p90_p10": 7.131344201784064
+  }
+}

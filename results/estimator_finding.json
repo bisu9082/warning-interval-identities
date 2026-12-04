@@ -1,0 +1,17 @@
+{
+  "legacy_unclipped": {
+    "static": 75.0,
+    "dynamic": 365.5,
+    "delta": 290.5
+  },
+  "legacy_clipped": {
+    "static": 332.5,
+    "dynamic": 445.6,
+    "delta": 113.1
+  },
+  "neg_fires_static": 20,
+  "neg_fires_dynamic": 12,
+  "worst_neg_static": -9310.0,
+  "worst_neg_dynamic": -3353.0,
+  "share_of_delta_from_estimator": 0.729
+}

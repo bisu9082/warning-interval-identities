@@ -1,0 +1,30 @@
+{
+  "_SUPERSEDED": "2026-12-05: replaced by h_bundle.json B1_control with B=2000. At B=200 no random subset exceeded the H span; at B=2000 one did (1/2000, random max 803.1 vs H 780.1). Do not quote the B=200 numbers below. Kept only so the earlier figures remain traceable.",
+  "canonical_source": "h_bundle.json: B1_control",
+  "omega": {
+    "span": 341.1,
+    "channel": 119.0
+  },
+  "H": {
+    "span": 780.1,
+    "channel": 257.3
+  },
+  "random74": {
+    "B": 200,
+    "span_mean": 389.1,
+    "span_sd": 101.2,
+    "span_ci": [
+      238.2,
+      593.8
+    ],
+    "channel_mean": 114.1,
+    "channel_sd": 57.0,
+    "channel_ci": [
+      19.4,
+      237.5
+    ],
+    "frac_span_ge_H": 0.0,
+    "frac_channel_ge_H": 0.005
+  },
+  "reading": "size-matched random subsets isolate the effect of n from the effect of restricting to H"
+}

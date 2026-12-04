@@ -1,0 +1,154 @@
+{
+  "D1": {
+    "dataset": "NIST FCD (fire, n=160)",
+    "n_units": 160,
+    "scale_min": 308.0,
+    "scale_max": 15567.0,
+    "scale_median": 2168.5,
+    "sd_log_scale": 0.7804193308765248,
+    "max_over_min": 50.54220779220779,
+    "iqr_ratio_q75_q25": 2.717047817047817,
+    "skew_log": -0.09275498453241018,
+    "headroom_ratio_p90_p10": 7.131344201784064
+  },
+  "D2_temporal": {
+    "dataset": "NIST FCD / temporal / leak-free config",
+    "n_units": 160,
+    "late_rate_overall": 0.0375,
+    "noalert_rate_overall": 0.5875,
+    "fail_rate_overall": 0.625,
+    "corr_logscale_late": {
+      "r": 0.24039739904105148,
+      "p": 0.0021986092769942303
+    },
+    "corr_logscale_noalert": {
+      "r": 0.1094386577212849,
+      "p": 0.16833016043591104
+    },
+    "corr_logscale_fail": {
+      "r": 0.2056223158950294,
+      "p": 0.00909451248858258
+    },
+    "bins": [
+      {
+        "bin": 1,
+        "n": 32,
+        "scale_median": 643.0,
+        "late_rate": 0.0,
+        "noalert_rate": 0.34375,
+        "fail_rate": 0.34375
+      },
+      {
+        "bin": 2,
+        "n": 32,
+        "scale_median": 1382.0,
+        "late_rate": 0.0,
+        "noalert_rate": 0.5,
+        "fail_rate": 0.5
+      },
+      {
+        "bin": 3,
+        "n": 32,
+        "scale_median": 2168.5,
+        "late_rate": 0.0,
+        "noalert_rate": 0.75,
+        "fail_rate": 0.75
+      },
+      {
+        "bin": 4,
+        "n": 32,
+        "scale_median": 3001.5,
+        "late_rate": 0.0625,
+        "noalert_rate": 0.6875,
+        "fail_rate": 0.75
+      },
+      {
+        "bin": 5,
+        "n": 32,
+        "scale_median": 4732.0,
+        "late_rate": 0.125,
+        "noalert_rate": 0.65625,
+        "fail_rate": 0.78125
+      }
+    ],
+    "fail_rate_longest_minus_shortest": 0.4375
+  },
+  "D2_static": {
+    "dataset": "NIST FCD / static / leak-free config",
+    "n_units": 160,
+    "late_rate_overall": 0.11875,
+    "noalert_rate_overall": 0.41875,
+    "fail_rate_overall": 0.5375,
+    "corr_logscale_late": {
+      "r": 0.3824784573736547,
+      "p": 6.001049706122576e-07
+    },
+    "corr_logscale_noalert": {
+      "r": 0.07391733684363906,
+      "p": 0.3529258221729861
+    },
+    "corr_logscale_fail": {
+      "r": 0.3212988494550677,
+      "p": 3.432979253611601e-05
+    },
+    "bins": [
+      {
+        "bin": 1,
+        "n": 32,
+        "scale_median": 643.0,
+        "late_rate": 0.0,
+        "noalert_rate": 0.25,
+        "fail_rate": 0.25
+      },
+      {
+        "bin": 2,
+        "n": 32,
+        "scale_median": 1382.0,
+        "late_rate": 0.0,
+        "noalert_rate": 0.4375,
+        "fail_rate": 0.4375
+      },
+      {
+        "bin": 3,
+        "n": 32,
+        "scale_median": 2168.5,
+        "late_rate": 0.15625,
+        "noalert_rate": 0.4375,
+        "fail_rate": 0.59375
+      },
+      {
+        "bin": 4,
+        "n": 32,
+        "scale_median": 3001.5,
+        "late_rate": 0.1875,
+        "noalert_rate": 0.5625,
+        "fail_rate": 0.75
+      },
+      {
+        "bin": 5,
+        "n": 32,
+        "scale_median": 4732.0,
+        "late_rate": 0.25,
+        "noalert_rate": 0.40625,
+        "fail_rate": 0.65625
+      }
+    ],
+    "fail_rate_longest_minus_shortest": 0.40625
+  },
+  "verdict_temporal": {
+    "sd_log_scale": 0.7804193308765248,
+    "D1_heavy_tail": true,
+    "D1_note": "SD of log scale >= 0.5 taken as the screening level; the NIST fire corpus sits at 0.78",
+    "corr_logscale_fail": 0.2056223158950294,
+    "D2_failure_tracks_scale": true,
+    "both_conditions": true
+  },
+  "verdict_static": {
+    "sd_log_scale": 0.7804193308765248,
+    "D1_heavy_tail": true,
+    "D1_note": "SD of log scale >= 0.5 taken as the screening level; the NIST fire corpus sits at 0.78",
+    "corr_logscale_fail": 0.3212988494550677,
+    "D2_failure_tracks_scale": true,
+    "both_conditions": true
+  }
+}

@@ -1,0 +1,78 @@
+\subsection{Why the established remedies do not apply under this censoring}
+\label{sec:tolerance}
+
+Section~\ref{sec:intro} asserted that the remedies prognostics has developed for
+late predictions are unavailable here. The assertion is load bearing, so we set
+it out directly rather than leaving it to be inferred.
+
+Two families of remedy exist. The first specifies tolerance relative to the
+unit's own remaining life: $\alpha$-$\lambda$ accuracy asks whether the estimate
+at a fraction $\lambda$ of the way through a unit's life falls within a fraction
+$\alpha$ of the true remaining life at that point
+\cite{saxena2008metrics,saxena2010offline,goebel2016metrics}. A relative band is
+scale-free by construction, so a unit that lives ten times as long does not
+dominate the aggregate. The second assigns a larger penalty to a late
+prediction than to an early one of equal magnitude, and the design of such
+penalties is an active subject \cite{ress2025penalty}.
+
+Both require the same input: the true remaining time, evaluated at every instant
+at which the model is scored, for every unit entering the summary. A run-to-
+failure test supplies it by construction, since every unit is carried to the
+event that defines the reference. This is why the metrics work where they were
+developed, and we do not suggest otherwise.
+
+A hazard threshold does not supply it. The reference is the time at which an
+accumulated dose crosses a stated limit, and in a unit where the limit is never
+crossed there is no such time. The quantity is not merely unobserved, as a
+right-censored lifetime is; it may not exist for that unit at all, because the
+unit's trajectory terminated without ever entering the condition the metric is
+defined against. In our corpus this is the majority case: the carbon monoxide
+fractional effective dose reaches the tenability limit in 74 of the 160 events,
+leaving 86 events for which no reference time exists. This is distinct from, and
+additional to, the events on which a method raises no alarm, which
+Section~\ref{sec:results} reports separately. Computing
+$\alpha$-$\lambda$ accuracy over such a population requires either discarding
+every unit without a reference, which is the conditioning we analyse and which
+carries its own rate dependence, or imputing a reference, which manufactures the
+quantity under study.
+
+The asymmetric absolute penalties fail for a second reason as well, and this one
+holds even where a reference does exist. Such a penalty changes the weight
+attached to a late prediction; it does not bound the influence of one.
+Constructions of this kind aggregate a convex function of the signed error over
+units, so the aggregate remains a statistic whose value can be moved
+arbitrarily by a single unit with a long remaining life. Increasing the
+asymmetry increases that sensitivity rather than reducing it, since the weight
+applied to the largest overshoot grows with it. The term isolated by
+Eq.~\eqref{eq:bias} is therefore inherited by an asymmetric score rather than
+removed by it: the identity describes what happens when late alarms enter a
+location statistic with unbounded influence, and asymmetry is a choice of
+weighting within that class, not an exit from it.
+
+Conditioning on alarms that precede the threshold is the one treatment that
+removes the term, because it removes the observations through which unit
+duration enters. The cost is that the estimate is then defined on a
+method-dependent subpopulation, which is why Section~\ref{sec:convention}
+requires the alert rate to be reported as part of the estimate rather than
+alongside it. That pairing is not a compromise we invented; it is what the
+identity leaves available once the alternatives are ruled out.
+
+The principled destination is a time-to-event formulation in which censoring and
+competing outcomes are handled inside a single estimator rather than by choosing
+which observations to discard. Reliability has that machinery: right censoring is
+carried inside degradation models \cite{ress2027censoring}, and competing
+outcomes are treated jointly in reliability estimation
+\cite{ress2021competing}, in resilience assessment
+\cite{ress2024competingres} and in maintenance policies built on residual life
+\cite{ress2024residlife}. We regard that as the next step and not as work
+this paper completes, and we note two obstacles that a reader should weigh
+before assuming it is routine. The outcomes here are not a single event type
+observed or not: an alarm raised late and an alarm never raised are different
+outcomes with different operational meanings, and collapsing them loses the
+distinction the identity depends on. And the event whose timing is modelled is a
+decision made by the system under evaluation, not a physical failure of the
+unit, so the usual independence between the censoring mechanism and the event
+process is not available for free. Until those are addressed, reporting the
+conditional interval with its rate is the defensible option, and stating which
+of the four treatments was applied is the minimum a reader needs in order to
+compare two published numbers at all.

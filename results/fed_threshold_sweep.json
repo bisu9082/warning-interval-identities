@@ -1,0 +1,129 @@
+{
+  "purpose": "Test the decomposition's prediction that raising |H|/|Omega| reduces the dilution of the reported difference",
+  "date": "2026-12-05",
+  "method": "alert times reused from tc_*.npz (threshold independent); only t_haz and fed_reached recomputed on native sampling with prep_abs's loader and FED form",
+  "reproduction_gate_theta_1": {
+    "t_haz_max_abs_diff": 0.0,
+    "fed_reached_mismatches": 0,
+    "passed": true
+  },
+  "thetas": [
+    0.2,
+    0.3,
+    0.5,
+    0.7,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "rows": [
+    {
+      "theta": 0.2,
+      "n_H": 148,
+      "w_H": 0.925,
+      "span_omega": 264.9,
+      "span_H": 321.3,
+      "channel_omega": 134.0,
+      "mean_delta_H_E1": 138.5,
+      "mean_delta_notH_E1": 20.0,
+      "mean_delta_omega_E1": 129.6,
+      "dilution_gap_E1": 8.9,
+      "n_notH": 12
+    },
+    {
+      "theta": 0.3,
+      "n_H": 136,
+      "w_H": 0.85,
+      "span_omega": 192.8,
+      "span_H": 324.6,
+      "channel_omega": 124.6,
+      "mean_delta_H_E1": 126.3,
+      "mean_delta_notH_E1": 51.4,
+      "mean_delta_omega_E1": 115.0,
+      "dilution_gap_E1": 11.2,
+      "n_notH": 24
+    },
+    {
+      "theta": 0.5,
+      "n_H": 119,
+      "w_H": 0.7438,
+      "span_omega": 213.4,
+      "span_H": 337.3,
+      "channel_omega": 126.5,
+      "mean_delta_H_E1": 105.1,
+      "mean_delta_notH_E1": 18.1,
+      "mean_delta_omega_E1": 82.8,
+      "dilution_gap_E1": 22.3,
+      "n_notH": 41
+    },
+    {
+      "theta": 0.7,
+      "n_H": 96,
+      "w_H": 0.6,
+      "span_omega": 280.6,
+      "span_H": 503.0,
+      "channel_omega": 121.8,
+      "mean_delta_H_E1": 152.5,
+      "mean_delta_notH_E1": -90.3,
+      "mean_delta_omega_E1": 55.4,
+      "dilution_gap_E1": 97.1,
+      "n_notH": 64
+    },
+    {
+      "theta": 1.0,
+      "n_H": 74,
+      "w_H": 0.4625,
+      "span_omega": 341.1,
+      "span_H": 780.1,
+      "channel_omega": 119.0,
+      "mean_delta_H_E1": 189.2,
+      "mean_delta_notH_E1": -121.7,
+      "mean_delta_omega_E1": 22.1,
+      "dilution_gap_E1": 167.1,
+      "n_notH": 86
+    },
+    {
+      "theta": 1.5,
+      "n_H": 52,
+      "w_H": 0.325,
+      "span_omega": 325.9,
+      "span_H": 988.9,
+      "channel_omega": 99.7,
+      "mean_delta_H_E1": 346.3,
+      "mean_delta_notH_E1": -200.1,
+      "mean_delta_omega_E1": -22.5,
+      "dilution_gap_E1": 368.9,
+      "n_notH": 108
+    },
+    {
+      "theta": 2.0,
+      "n_H": 36,
+      "w_H": 0.225,
+      "span_omega": 376.3,
+      "span_H": 1994.8,
+      "channel_omega": 89.7,
+      "mean_delta_H_E1": 418.3,
+      "mean_delta_notH_E1": -164.8,
+      "mean_delta_omega_E1": -33.6,
+      "dilution_gap_E1": 451.9,
+      "n_notH": 124
+    },
+    {
+      "theta": 3.0,
+      "n_H": 22,
+      "w_H": 0.1375,
+      "span_omega": 404.2,
+      "span_H": 2734.3,
+      "channel_omega": 77.7,
+      "mean_delta_H_E1": 688.0,
+      "mean_delta_notH_E1": -169.1,
+      "mean_delta_omega_E1": -51.3,
+      "dilution_gap_E1": 739.3,
+      "n_notH": 138
+    }
+  ],
+  "corr_wH_vs_dilution_gap": -0.9262,
+  "prediction": "dilution gap d(H) - d(Omega) should fall toward zero as w_H rises toward 1, because the diluting mass shrinks",
+  "canonical_control": "h_bundle.json B1_control, B=2000. h_restricted_control.json (B=200) is SUPERSEDED."
+}

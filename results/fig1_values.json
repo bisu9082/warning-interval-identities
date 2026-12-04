@@ -1,0 +1,61 @@
+{
+  "a": {
+    "n": 160,
+    "T_min": 308.0,
+    "T_max": 15567.0,
+    "sd_log_T": 0.7804
+  },
+  "b": {
+    "n_reached": 74,
+    "n_not_reached": 86,
+    "non_reaching_on_diagonal": 86
+  },
+  "c": {
+    "quintile_median_T": [
+      643.0,
+      1382.0,
+      2168.5,
+      3001.5,
+      4732.0
+    ],
+    "fail_rate_temporal": [
+      0.34375,
+      0.5,
+      0.75,
+      0.75,
+      0.78125
+    ],
+    "fail_rate_static": [
+      0.25,
+      0.4375,
+      0.59375,
+      0.75,
+      0.65625
+    ],
+    "corr_temporal": {
+      "r": 0.2056223158950294,
+      "p": 0.00909451248858258
+    },
+    "corr_static": {
+      "r": 0.3212988494550677,
+      "p": 3.432979253611601e-05
+    }
+  },
+  "d": {
+    "benchmarks": [
+      "NIST Fire Calorimetry Database (this corpus)",
+      "C-MAPSS turbofan degradation (train partitions)",
+      "PhysioNet/CinC 2019 (training set A)"
+    ],
+    "ratios": [
+      0.4625,
+      1.0,
+      0.088
+    ],
+    "counts": [
+      "74/160",
+      "709/709",
+      "1790/20335"
+    ]
+  }
+}

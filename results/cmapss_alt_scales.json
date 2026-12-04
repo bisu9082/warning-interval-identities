@@ -1,0 +1,98 @@
+{
+  "FD001 true RUL at truncation": {
+    "dataset": "FD001 true RUL at truncation",
+    "n_units": 100,
+    "scale_min": 7.0,
+    "scale_max": 145.0,
+    "scale_median": 86.0,
+    "sd_log_scale": 0.8362462510884856,
+    "max_over_min": 20.714285714285715,
+    "iqr_ratio_q75_q25": 3.427480916030534,
+    "skew_log": -1.0360567580715456,
+    "headroom_ratio_p90_p10": 7.937106918238994
+  },
+  "FD001 observed length": {
+    "dataset": "FD001 observed length",
+    "n_units": 100,
+    "scale_min": 31.0,
+    "scale_max": 303.0,
+    "scale_median": 133.5,
+    "sd_log_scale": 0.4799566409369239,
+    "max_over_min": 9.774193548387096,
+    "iqr_ratio_q75_q25": 1.8507042253521127,
+    "skew_log": -0.8254323490631257,
+    "headroom_ratio_p90_p10": 3.573770491803279
+  },
+  "FD002 true RUL at truncation": {
+    "dataset": "FD002 true RUL at truncation",
+    "n_units": 259,
+    "scale_min": 6.0,
+    "scale_max": 194.0,
+    "scale_median": 80.0,
+    "sd_log_scale": 0.9750625515044311,
+    "max_over_min": 32.333333333333336,
+    "iqr_ratio_q75_q25": 3.4571428571428573,
+    "skew_log": -0.8307036745725532,
+    "headroom_ratio_p90_p10": 14.418181818181823
+  },
+  "FD002 observed length": {
+    "dataset": "FD002 observed length",
+    "n_units": 259,
+    "scale_min": 21.0,
+    "scale_max": 367.0,
+    "scale_median": 132.0,
+    "sd_log_scale": 0.562795403207546,
+    "max_over_min": 17.476190476190474,
+    "iqr_ratio_q75_q25": 2.196078431372549,
+    "skew_log": -0.7153720998697244,
+    "headroom_ratio_p90_p10": 4.133858267716536
+  },
+  "FD003 true RUL at truncation": {
+    "dataset": "FD003 true RUL at truncation",
+    "n_units": 100,
+    "scale_min": 6.0,
+    "scale_max": 145.0,
+    "scale_median": 77.5,
+    "sd_log_scale": 0.8122950751306388,
+    "max_over_min": 24.166666666666668,
+    "iqr_ratio_q75_q25": 2.658959537572254,
+    "skew_log": -1.1339611993717285,
+    "headroom_ratio_p90_p10": 7.80357142857143
+  },
+  "FD003 observed length": {
+    "dataset": "FD003 observed length",
+    "n_units": 100,
+    "scale_min": 38.0,
+    "scale_max": 475.0,
+    "scale_median": 148.0,
+    "sd_log_scale": 0.5280948044422187,
+    "max_over_min": 12.5,
+    "iqr_ratio_q75_q25": 1.980952380952381,
+    "skew_log": -0.22128909531256294,
+    "headroom_ratio_p90_p10": 4.011461318051578
+  },
+  "FD004 true RUL at truncation": {
+    "dataset": "FD004 true RUL at truncation",
+    "n_units": 248,
+    "scale_min": 6.0,
+    "scale_max": 195.0,
+    "scale_median": 88.0,
+    "sd_log_scale": 0.9309765924845126,
+    "max_over_min": 32.5,
+    "iqr_ratio_q75_q25": 3.5208333333333335,
+    "skew_log": -0.8929257472459394,
+    "headroom_ratio_p90_p10": 12.584615384615386
+  },
+  "FD004 observed length": {
+    "dataset": "FD004 observed length",
+    "n_units": 248,
+    "scale_min": 19.0,
+    "scale_max": 486.0,
+    "scale_median": 153.5,
+    "sd_log_scale": 0.6598355730669392,
+    "max_over_min": 25.57894736842105,
+    "iqr_ratio_q75_q25": 2.142156862745098,
+    "skew_log": -0.8910879259379864,
+    "headroom_ratio_p90_p10": 4.855195911413969
+  }
+}

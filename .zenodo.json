@@ -1,0 +1,24 @@
+{
+  "title": "Two identities govern a reported warning interval: code, deposited results and derived arrays",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {"name": "Kim, Jeongyun", "orcid": "0009-0004-1377-8572",
+     "affiliation": "Department of Chemical and Biological Engineering, Seoul National University"},
+    {"name": "Lee, Doo-Hee", "orcid": "0000-0002-5116-2064",
+     "affiliation": "Department of Civil Engineering and Environmental Sciences, Korea Military Academy"},
+    {"name": "Yoo, Jin", "orcid": "0000-0002-7738-8424",
+     "affiliation": "CBRN Defense Research Institute"},
+    {"name": "Shin, Myeongsik", "orcid": "0009-0005-1189-4366",
+     "affiliation": "CBRN Defense Research Institute"},
+    {"name": "Kang, Ku", "orcid": "0000-0001-8739-218X",
+     "affiliation": "CBRN Defense Research Institute"}
+  ],
+  "keywords": ["early warning", "warning interval", "evaluation protocol",
+               "alarm rate", "prognostic metrics", "censoring", "reproducibility"],
+  "description": "<p>Scripts, deposited result files, derived arrays and a quantity dictionary for a study of how a reported warning interval depends on the estimator applied to it and on the set of units it is averaged over.</p><p>Every number in the accompanying manuscript is produced by a script here and recorded in a result file here. A checking script re-reads every value from its source and fails on disagreement. Raw third-party data (NIST Fire Calorimetry Database, PhysioNet/CinC Challenge 2019, C-MAPSS) is not redistributed; the derived arrays the analysis consumes are included instead.</p>",
+  "notes": "Accompanies a manuscript submitted to Reliability Engineering & System Safety. The DOI minted for this archive is cited in the article's data availability statement."
+}

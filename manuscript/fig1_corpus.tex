@@ -1,0 +1,27 @@
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig1_corpus.pdf}
+\caption{The corpus, the reference it supplies, and the reach ratio.
+(a)~Durations of the 160 calorimetry records, from 308 to 15{,}567~s with a
+standard deviation of the log duration of 0.78, which is the heavy tail the
+first regime condition requires.
+(b)~Reference time against duration. The 74 events in which the carbon monoxide
+fractional effective dose crosses the tenability threshold carry a measured
+crossing time and lie below the diagonal. The 86 events in which it never
+crosses have no crossing time and are assigned the end of the record, so they
+lie exactly on $t_{\mathrm{haz}} = T$; all 86 do.
+(c)~Rate at which each representation fails to warn before the reference,
+by duration quintile, under the leak-free configuration at one seed. Failure
+concentrates on long events, which is the second regime condition, with
+point-biserial correlations against $\log T$ of 0.21 for the temporal
+representation and 0.32 for the static one.
+(d)~Reach ratio $w_H = |H| / |\Omega|$ for the three benchmarks. The three
+differ not only in the ratio but in how units without a reference are handled:
+in this corpus they receive a substituted reference and enter the same average;
+in the C-MAPSS training partitions every unit is run to failure, so none lacks a
+reference; in the PhysioNet/CinC 2019 training set the official scoring function
+places unaffected stays on a separate false-alarm branch rather than entering
+them into an earliness average, so no substitution arises despite the low ratio.
+A low ratio alone is therefore not the condition that produces dilution.}
+\label{fig:corpus}
+\end{figure}

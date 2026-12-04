@@ -1,0 +1,146 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Both channels act on the reference, not on the detector}
+\label{sec:bothchannels}
+
+The two identities of Section~\ref{sec:methods} look unrelated. One concerns
+what a summary does with alarms that arrive too late, the other what it does
+with units that never reach the condition being warned about. They share a
+property that is easier to see in how the analysis was carried out than in the
+algebra: every result in Section~\ref{sec:results} was obtained from one set of
+alarm times.
+
+The alarm times were fixed by the detector and its persistence criterion. They
+were not recomputed when the estimator changed, when the summary was restricted
+to the units with a reference, or when the tenability threshold was swept across
+eight values. The 341.1~s span, the 177.4~s estimator term, the doubling of both
+quantities under restriction to $H$, and the change of sign across the threshold
+sweep are therefore all produced after the detector has finished work. Nothing
+in them is a statement about detection.
+
+What they are statements about is the reference. In the estimator channel, a
+late alarm is charged an amount set by how much of the unit's own life remained
+at the reference; in the measurement-scope channel, a unit with no reference is
+given one equal to its own duration. In both, the eventual time scale of the
+unit enters a quantity that is supposed to describe what was known at a moment
+during it, and in both it enters through the reference rather than through the
+measurement. That is why the two can be written as exact identities on the same
+alarm times, and why they have opposite signs: the first adds a penalty that
+grows with duration, the second adds a reward that does.
+
+The practical consequence is that these errors cannot be detected by examining a
+detector, however carefully. They are not modelling errors and they do not
+appear in any validation of the model. They appear only when the reference and
+the set being averaged over are examined as objects in their own right, which is
+what Section~\ref{sec:convention} asks a reader to do.
+
+\subsection{Transferring prognostic metrics to a thresholded hazard}
+
+Prognostics measures earliness with a mature apparatus, acknowledged in
+Section~\ref{sec:intro}, and the question raised here is not whether that
+apparatus is sound but what happens when it is carried to a setting with a
+different reference. The apparatus presupposes a true remaining time, known for
+every unit at every scored instant. A run-to-failure experiment supplies it by
+construction, and the standard turbofan collection is exactly such an experiment
+\cite{ramasso2014cmapss}. Our measurement that its reach ratio is one is not a
+criticism of it. It is a statement that the collection cannot exhibit either
+channel, because the first requires observation past the event and the second
+requires units without a reference.
+
+Operating fleets are not run-to-failure experiments. They contain units replaced
+before failure under a preventive policy and units still running, and for those
+units a true remaining time to failure does not exist in the record. Work that
+schedules maintenance from probabilistic remaining-life estimates operates in
+exactly that setting \cite{ress2023drlmaint,ress2027stochmaint}, and where the
+schedule is driven by an alarm rather than by a point estimate the imperfection
+of the underlying prognostic is carried explicitly
+\cite{ress2022alarmmaint}. If such
+units are entered into an earliness summary with a substituted reference, the
+second channel is present, and by Equation~\eqref{eq:scope} its weight is
+whatever fraction of the fleet they constitute. If the reference is a
+degradation threshold rather than a physical failure, the threshold channel is
+present as well, with the same consequence we measure in
+Section~\ref{sec:res:theta}: a stricter threshold admits fewer units and
+increases the share of the summary that rests on a substitution. Neither
+observation requires a new metric. Both require that the reach ratio and the
+substitution rule be stated alongside the metric that is already in use.
+
+\subsection{Why the bounded case does not generalise}
+
+The early classification literature documents a related mechanism, in which
+normalising a series by statistics computed over its whole length passes future
+information to earlier decisions, and reports the consequence for measured
+performance as limited \cite{xing2011early,renault2024ectsbenchmark}. The
+mechanism is not in dispute and the assessment is correct in that setting. It
+does not transfer, and the reason is specific rather than a matter of degree.
+In that literature earliness is reported as the observed fraction of the series,
+so the leak and the reported metric live on the same normalised axis and a
+bounded distortion stays bounded. Here the reported quantity is an interval in
+seconds to a condition reached at a different point in every unit.
+Equation~\eqref{eq:bias} shows the distortion scaling with the mean overshoot of
+late alarms, which has units of time and no bound other than unit duration, and
+the simulation produces up to 181~s of apparent advantage from a construction in
+which there is none (Fig.~\ref{fig:mc}b). A bounded axis forgives an error that an unbounded one does
+not.
+
+\subsection{What fire safety engineering already fixes, and what it has not}
+
+The per-event reference is not new in this field. Available safe egress time is
+computed for the individual fire \cite{cooper1983aset,cooper1985asetprogram},
+tenability conditions are evaluated against the filling and dose history of the
+space in question \cite{delichatsios2004tenability,guillaume2014realscale}, the
+tenability limit is a dose accumulated in that fire
+\cite{iso13571,purser2016sfpehazards}, and experimental work on alarm timing
+reports activation against the tenability condition of the compartment that was
+measured \cite{moinuddin2017timely}. Which criteria practitioners apply has
+recently been surveyed across the profession
+\cite{wegrzynski2026tenability}, which establishes that the threshold is a
+stated choice rather than a constant. Our threshold sweep gives that survey a
+consequence it did not have: the choice does not only move a safety margin, it
+can reverse which of two detection methods is reported as faster.
+
+What the field has not fixed is the statistic built on that reference, and the
+reason appears to be that the statistic is not yet in use. Of eight on-target
+fire early-warning papers we were able to screen, none reports an interval
+measured per event against a stated physical threshold and summarised over a
+corpus; five report discrimination or accuracy with no time quantity at all, two
+report a designer-fixed forecast horizon, and one asserts earliness without a
+number. A recent benchmark of 33 deep learning models for fire detection fixes a
+metric list containing accuracy, speed, reliability, generalisation and
+computational cost, and no measure of earliness, which is one mechanism by which
+the omission propagates. Section~\ref{sec:limitations} states what that count
+can and cannot support.
+
+This bounds our claim in a direction worth being explicit about. We are not
+correcting published warning intervals, because in the literature we could
+screen there are almost none to correct. The contribution is to the quantity's
+introduction rather than to its repair: the choices documented here determine
+what a reported interval will mean once the field begins to report one, and the
+magnitudes show that leaving them unstated is not a small omission. That is a
+weaker claim than overturning a result and a stronger one than a methodological
+preference, and it is the claim the evidence supports.
+
+\subsection{Why the summary statistic is a statistical choice}
+
+Treating the summary as a reporting detail is what allows the estimator channel
+to pass unexamined, and it is not a detail. The per-unit warning interval in
+this setting is a heavy-tailed quantity that changes sign, and the behaviour of
+location estimators on such quantities is understood outside this field. The
+sample mean has no bounded influence function, so a single late alarm on a long
+unit moves it by an amount proportional to that unit's duration, which is
+precisely the term Equation~\eqref{eq:bias} isolates. Trimmed means and medians
+were compared for this reason \cite{oosterhoff1994trimmed}, and the trimmed mean
+is known to be a near optimal robust estimator of a mean under weak assumptions
+about the tail \cite{lugosi2021trimmed}. Interval estimates for such statistics
+are obtained by resampling rather than from a normal approximation
+\cite{efron1986bootstrap}, which is why the intervals reported here are
+bootstrap intervals.
+
+None of that is new statistics. What is specific to this setting is that the
+choice is invisible in the output: two papers can report a mean warning interval
+in seconds, computed from identical alarm times, and differ by hundreds of
+seconds, with nothing in the reported value to indicate which treatment was
+applied. That a reported advantage can collapse once evaluation choices are made
+differently is not hypothetical, as external validation of a widely implemented
+early-warning model has shown \cite{wong2021external}.

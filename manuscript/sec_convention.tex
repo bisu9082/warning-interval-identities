@@ -1,0 +1,127 @@
+\subsection{A reporting convention}
+\label{sec:convention}
+
+The following is sufficient to make a reported warning interval interpretable.
+Each item is checkable by a reviewer from a methods section, and each
+corresponds to a channel the analysis above isolates rather than to a general
+preference.
+
+\paragraph{Protocol choices.}
+\begin{enumerate}
+\item Resample on a time base that does not depend on the eventual duration of
+      the unit, or state the dependence and its effect. A duration-normalised
+      grid makes the sample spacing a function of a quantity not known at the
+      time the model is scored.
+\item Express timing descriptors in elapsed time rather than as a fraction of
+      the eventual duration. This was the largest of the three protocol
+      channels under both unconditional estimators and reversed sign under the
+      conditional median, so its magnitude cannot be inferred from one
+      estimator.
+\item Score on a fixed wall-clock schedule, continued to the end of the unit
+      rather than truncated at a horizon. This channel was the smallest of the
+      four in every case, and it is the only one of the four visible in a
+      conventional methods section, so a review that checks it alone has
+      inspected the weakest channel.
+\end{enumerate}
+
+\paragraph{The estimator channel.}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item State which of the four treatments of a late alarm was applied: carried as
+      a negative interval, clipped at zero, excluded by conditioning on alarms
+      that precede the reference, or summarised by a conditional median. Two
+      papers can report a mean warning interval in seconds, from identical alarm
+      times, and differ by hundreds of seconds because they answer this
+      differently, and the reader cannot tell which was done from the reported
+      value.
+\item Report the conditional interval together with the alert rate rather than
+      beside it. Conditioning on a method's own successes is the one treatment
+      that removes the unbounded term of Equation~\eqref{eq:bias}, and it is
+      also the one that rewards a method for alarming rarely, so the rate is
+      part of the estimate and not supplementary information. That alarm burden
+      is a cost in its own right is established independently
+      \cite{ress2025alarmfatigue,ress2025smallrul,festag2016falsealarm}, it is
+      borne by operators whose response to it has been modelled
+      \cite{ress2026operatoralarm}, and the sequence of alarms a plant emits is
+      itself treated as a quantity worth predicting
+      \cite{ress2026alarmevents}.
+\item Report the alert outcomes in four categories, not three: an alarm before a
+      reference that is later reached, an alarm after it, an alarm on a unit that
+      never reaches it, and silence. The third is not an early warning, and
+      combining it with the first inflated the apparent early-alarm rate by
+      roughly a factor of three in our corpus.
+\end{enumerate}
+
+\paragraph{The measurement-scope and threshold channels.}
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item State the threshold that defines the reference event, and report the reach
+      ratio $w_H$ it produces. Both are choices, and the second follows from the
+      first.
+\item If units that never reach the threshold are included in the summary, state
+      what is used as their reference. Substituting the end of the record makes
+      the reported interval a different quantity on those units, and because the
+      substituted value is the unit's own duration it enters the summary through
+      the same path as items 1 and 2.
+\item Report the summary on the units that reach the threshold as well as on all
+      units. The two differed by more than a factor of two here, and the
+      restricted value was the larger, so presenting only the unrestricted value
+      understates the sensitivity of the comparison.
+\item Report across several splits and seeds. A single split does not express the
+      variation that dominates this statistic: the configuration that reported a
+      290.5~s advantage at $p = 0.0067$ on one split reached significance in four
+      of ten.
+\end{enumerate}
+
+\paragraph{What the convention does not ask for.}
+It does not ask that the threshold be chosen to raise $w_H$. Lowering a
+tenability threshold reduces the dilution measured in
+Section~\ref{sec:res:theta}, but it also makes an alarm easier to earn and so
+moves the alarm burden at the same time; the two cannot be traded against each
+other on the evidence here, and the threshold remains an engineering choice made
+on engineering grounds. The requirement is that the choice be stated together
+with the ratio it implies, so that a reader can see which part of a reported
+difference is attributable to it.
+
+Nothing in the list asks for a better model, and that is deliberate. A
+measurement procedure can be validated as an object in its own right before it
+is relied upon \cite{ress2024uqbenchmark,kim2026whitepowder}, and these items are
+what validation amounts to for this particular procedure. Where detection timing
+is the design variable rather than a reported outcome, as in planning a sensing
+platform around the response time it must achieve \cite{park2026uavims}, the same
+items determine whether the figure being designed against is real.
+
+\subsection{A criterion computable before any model is trained}
+\label{sec:criterion}
+
+Two conditions are jointly necessary for the distortion of
+Equation~\eqref{eq:bias} to be large: a heavy-tailed distribution of the per-unit
+time scale, and failures that concentrate on long-lived units, so that the
+late-alarm rate and the mean overshoot grow together. Dispersion alone is not
+sufficient, and the dependence on the coupling is not monotone, since at strong
+coupling both methods fail on most long units and the difference in their
+late-alarm rates narrows. The distortion is largest at intermediate coupling,
+which is the regime a usable detector occupies.
+
+Both conditions are measurable from a corpus before any model is fitted. The
+first is the standard deviation of the log time scale, 0.78 in this corpus. The
+second is the association between the log time scale and failure to warn, which
+can be read as a correlation or as a failure rate by time-scale quantile
+(Fig.~\ref{fig:corpus}c). To
+these we add a third quantity that requires no model either, the reach ratio
+$w_H$ at the stated threshold, which determines how much of any distortion a
+summary over all units will show.
+
+The ratio bounds the size of that effect but does not fix its direction. In this
+corpus the term from the non-reaching units was negative in all eight
+configurations, so including them reduced the reported difference, but that sign
+follows from what the substituted reference happens to be here, the unit's own
+duration, together with which method alarmed more often on those units. A corpus
+whose substitution or whose alarm asymmetry differs could show the opposite sign
+at the same $w_H$. The ratio therefore tells a reader how much of their summary
+is exposed, and the decomposition of Equation~\eqref{eq:scope} tells them which
+way, but only once computed on their own data.
+
+A reader can therefore decide whether the regime of this paper applies to their
+own corpus, and how much of a summary over their full corpus is attributable to
+units without a reference, without repeating our analysis.

@@ -1,0 +1,50 @@
+{
+  "T  (event duration)": {
+    "dataset": "T  (event duration)",
+    "n_units": 160,
+    "scale_min": 308.0,
+    "scale_max": 15567.0,
+    "scale_median": 2168.5,
+    "sd_log_scale": 0.7804193308765248,
+    "max_over_min": 50.54220779220779,
+    "iqr_ratio_q75_q25": 2.717047817047817,
+    "skew_log": -0.09275498453241018,
+    "headroom_ratio_p90_p10": 7.131344201784064
+  },
+  "T - t_haz  (overshoot headroom, all)": {
+    "dataset": "T - t_haz  (overshoot headroom, all)",
+    "n_units": 74,
+    "scale_min": 163.0,
+    "scale_max": 14614.0,
+    "scale_median": 2045.0,
+    "sd_log_scale": 0.9039748916274023,
+    "max_over_min": 89.65644171779141,
+    "iqr_ratio_q75_q25": 2.866917626217892,
+    "skew_log": -0.2638358094936891,
+    "headroom_ratio_p90_p10": 7.665358451072739
+  },
+  "T - t_haz  (reaching FED only)": {
+    "dataset": "T - t_haz  (reaching FED only)",
+    "n_units": 74,
+    "scale_min": 163.0,
+    "scale_max": 14614.0,
+    "scale_median": 2045.0,
+    "sd_log_scale": 0.9039748916274023,
+    "max_over_min": 89.65644171779141,
+    "iqr_ratio_q75_q25": 2.866917626217892,
+    "skew_log": -0.2638358094936891,
+    "headroom_ratio_p90_p10": 7.665358451072739
+  },
+  "t_haz  (early-warning headroom, reaching)": {
+    "dataset": "t_haz  (early-warning headroom, reaching)",
+    "n_units": 74,
+    "scale_min": 262.0,
+    "scale_max": 3668.0,
+    "scale_median": 1066.0,
+    "sd_log_scale": 0.6031889907942911,
+    "max_over_min": 14.0,
+    "iqr_ratio_q75_q25": 2.492248062015504,
+    "skew_log": 0.06598930883369025,
+    "headroom_ratio_p90_p10": 5.130512871682299
+  }
+}

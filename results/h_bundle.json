@@ -1,0 +1,439 @@
+{
+  "date": "2026-12-05",
+  "B1_control": {
+    "B": 2000,
+    "subset_size": 74,
+    "omega": {
+      "span": 341.1,
+      "channel": 119.0
+    },
+    "H": {
+      "span": 780.1,
+      "channel": 257.3
+    },
+    "random_subsets": {
+      "span_mean": 398.7,
+      "span_sd": 107.9,
+      "span_ci95": [
+        225.3,
+        625.9
+      ],
+      "span_max": 803.1,
+      "channel_mean": 118.0,
+      "channel_sd": 57.0,
+      "channel_ci95": [
+        17.2,
+        225.1
+      ],
+      "channel_max": 267.0,
+      "n_span_ge_H": 1,
+      "frac_span_ge_H": 0.0005,
+      "n_channel_ge_H": 3,
+      "frac_channel_ge_H": 0.0015
+    },
+    "reading": "Size-matched subsets isolate the effect of n from the effect of restricting to H. Counts, not just fractions, are reported so the tail is auditable."
+  },
+  "B2_categories_and_decomposition": {
+    "categories_note": "The previous three-way split called every non-late alarm 'before_hazard'. On events that never reach the threshold there is no hazard to precede, so those alarms are now their own category.",
+    "decomposition_note": "delta(Omega) = w_H*delta(H) + w_notH*delta(Omega\\H) is exact for E1 and E2 because both are means over all events. The residual column confirms closure.",
+    "cells": {
+      "L_fT_rel": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.145,
+            "late_in_H": 0.0725,
+            "alarm_on_event_without_hazard": 0.25375,
+            "silent": 0.52875,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.1175,
+            "late_in_H": 0.0975,
+            "alarm_on_event_without_hazard": 0.29,
+            "silent": 0.495,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": 118.1,
+            "delta_H": 338.7,
+            "delta_notH": -71.8,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 156.7,
+            "contrib_notH": -38.6,
+            "recomposed": 118.1,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": 2.869
+          },
+          "E2": {
+            "delta_omega": -24.1,
+            "delta_H": 31.4,
+            "delta_notH": -71.8,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 14.5,
+            "contrib_notH": -38.6,
+            "recomposed": -24.1,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": -1.305
+          }
+        }
+      },
+      "L_fT_fix": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.165,
+            "late_in_H": 0.05625,
+            "alarm_on_event_without_hazard": 0.22875,
+            "silent": 0.55,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.1275,
+            "late_in_H": 0.1,
+            "alarm_on_event_without_hazard": 0.26625,
+            "silent": 0.50625,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": 100.9,
+            "delta_H": 303.7,
+            "delta_notH": -73.7,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 140.5,
+            "contrib_notH": -39.6,
+            "recomposed": 100.9,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": 3.011
+          },
+          "E2": {
+            "delta_omega": -33.2,
+            "delta_H": 13.9,
+            "delta_notH": -73.7,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 6.4,
+            "contrib_notH": -39.6,
+            "recomposed": -33.2,
+            "recomposition_residual": 0.0,
+            "dilution_factor_H_over_omega": -0.418
+          }
+        }
+      },
+      "L_sc_rel": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.115,
+            "late_in_H": 0.08375,
+            "alarm_on_event_without_hazard": 0.265,
+            "silent": 0.53625,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.135,
+            "late_in_H": 0.13125,
+            "alarm_on_event_without_hazard": 0.3175,
+            "silent": 0.41625,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": -0.3,
+            "delta_H": 131.7,
+            "delta_notH": -113.9,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 60.9,
+            "contrib_notH": -61.2,
+            "recomposed": -0.3,
+            "recomposition_residual": 0.0,
+            "dilution_factor_H_over_omega": -421.664
+          },
+          "E2": {
+            "delta_omega": -112.9,
+            "delta_H": -111.8,
+            "delta_notH": -113.9,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": -51.7,
+            "contrib_notH": -61.2,
+            "recomposed": -112.9,
+            "recomposition_residual": 0.0,
+            "dilution_factor_H_over_omega": 0.99
+          }
+        }
+      },
+      "L_sc_fix": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.14625,
+            "late_in_H": 0.04875,
+            "alarm_on_event_without_hazard": 0.245,
+            "silent": 0.56,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.1625,
+            "late_in_H": 0.12375,
+            "alarm_on_event_without_hazard": 0.30625,
+            "silent": 0.4075,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": -45.7,
+            "delta_H": 64.1,
+            "delta_notH": -140.2,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 29.7,
+            "contrib_notH": -75.4,
+            "recomposed": -45.7,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": -1.404
+          },
+          "E2": {
+            "delta_omega": -142.4,
+            "delta_H": -144.9,
+            "delta_notH": -140.2,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": -67.0,
+            "contrib_notH": -75.4,
+            "recomposed": -142.4,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": 1.018
+          }
+        }
+      },
+      "A_fT_rel": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.135,
+            "late_in_H": 0.055,
+            "alarm_on_event_without_hazard": 0.23125,
+            "silent": 0.57875,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.10625,
+            "late_in_H": 0.10625,
+            "alarm_on_event_without_hazard": 0.29375,
+            "silent": 0.49375,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": 82.0,
+            "delta_H": 365.2,
+            "delta_notH": -161.7,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 168.9,
+            "contrib_notH": -86.9,
+            "recomposed": 82.0,
+            "recomposition_residual": 0.0,
+            "dilution_factor_H_over_omega": 4.454
+          },
+          "E2": {
+            "delta_omega": -74.5,
+            "delta_H": 26.8,
+            "delta_notH": -161.7,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 12.4,
+            "contrib_notH": -86.9,
+            "recomposed": -74.5,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": -0.36
+          }
+        }
+      },
+      "A_fT_fix": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.15,
+            "late_in_H": 0.04,
+            "alarm_on_event_without_hazard": 0.21375,
+            "silent": 0.59625,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.12375,
+            "late_in_H": 0.105,
+            "alarm_on_event_without_hazard": 0.26875,
+            "silent": 0.5025,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": 71.1,
+            "delta_H": 337.6,
+            "delta_notH": -158.3,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": 156.1,
+            "contrib_notH": -85.1,
+            "recomposed": 71.1,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": 4.751
+          },
+          "E2": {
+            "delta_omega": -87.0,
+            "delta_H": -4.1,
+            "delta_notH": -158.3,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": -1.9,
+            "contrib_notH": -85.1,
+            "recomposed": -87.0,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": 0.047
+          }
+        }
+      },
+      "A_sc_rel": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.095,
+            "late_in_H": 0.0825,
+            "alarm_on_event_without_hazard": 0.27375,
+            "silent": 0.54875,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.13125,
+            "late_in_H": 0.125,
+            "alarm_on_event_without_hazard": 0.31375,
+            "silent": 0.43,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": -71.7,
+            "delta_H": -26.8,
+            "delta_notH": -110.4,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": -12.4,
+            "contrib_notH": -59.3,
+            "recomposed": -71.7,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": 0.373
+          },
+          "E2": {
+            "delta_omega": -143.5,
+            "delta_H": -182.0,
+            "delta_notH": -110.4,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": -84.2,
+            "contrib_notH": -59.3,
+            "recomposed": -143.5,
+            "recomposition_residual": 0.0,
+            "dilution_factor_H_over_omega": 1.268
+          }
+        }
+      },
+      "A_sc_fix": {
+        "categories": {
+          "dynamic": {
+            "before_hazard_in_H": 0.1275,
+            "late_in_H": 0.05125,
+            "alarm_on_event_without_hazard": 0.25,
+            "silent": 0.57125,
+            "sum": 1.0
+          },
+          "static": {
+            "before_hazard_in_H": 0.14875,
+            "late_in_H": 0.12875,
+            "alarm_on_event_without_hazard": 0.305,
+            "silent": 0.4175,
+            "sum": 1.0
+          }
+        },
+        "decomposition": {
+          "E1": {
+            "delta_omega": -77.5,
+            "delta_H": -0.6,
+            "delta_notH": -143.6,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": -0.3,
+            "contrib_notH": -77.2,
+            "recomposed": -77.5,
+            "recomposition_residual": -0.0,
+            "dilution_factor_H_over_omega": 0.008
+          },
+          "E2": {
+            "delta_omega": -157.9,
+            "delta_H": -174.4,
+            "delta_notH": -143.6,
+            "w_H": 0.4625,
+            "w_notH": 0.5375,
+            "contrib_H": -80.7,
+            "contrib_notH": -77.2,
+            "recomposed": -157.9,
+            "recomposition_residual": 0.0,
+            "dilution_factor_H_over_omega": 1.105
+          }
+        }
+      }
+    }
+  },
+  "B3_reach_ratio": {
+    "note": "The ratio matters because, as B-2 shows, events without a threshold crossing dilute a reported difference when a surrogate reference lets them enter the mean. A benchmark can avoid the dilution either by having a ratio of 1 or by scoring the non-reaching units on a separate branch.",
+    "rows": [
+      {
+        "benchmark": "NIST Fire Calorimetry Database (this corpus)",
+        "unit": "instrumented fire test",
+        "threshold": "FED(CO) cumulative dose = 1.0 (Purser form)",
+        "n_omega": 160,
+        "n_H": 74,
+        "ratio_H_over_omega": 0.4625,
+        "source": "abs_arrays.npz: fed_reached",
+        "treatment_of_non_reaching": "t_haz is set to the record end by prep_abs.fed_from_native, so a surrogate reference enters the summary for 86 of 160 events",
+        "measured": true
+      },
+      {
+        "benchmark": "C-MAPSS turbofan degradation (train partitions)",
+        "unit": "engine",
+        "threshold": "failure, which is where each training record ends",
+        "n_omega": 709,
+        "n_H": 709,
+        "ratio_H_over_omega": 1.0,
+        "source": "train_FD001-004.txt unit counts; run-to-failure property stated by the dataset's own benchmarking paper (10.36001/ijphm.2014.v5i2.2236): 'five run-to-failure C-MAPSS datasets'",
+        "treatment_of_non_reaching": "not applicable: there are none",
+        "per_partition_units": {
+          "train_FD001.txt": 100,
+          "train_FD002.txt": 260,
+          "train_FD003.txt": 100,
+          "train_FD004.txt": 249
+        },
+        "measured": true
+      },
+      {
+        "benchmark": "PhysioNet/CinC 2019 (training set A)",
+        "unit": "ICU stay",
+        "threshold": "Sepsis-3 onset t_sepsis",
+        "n_omega": 20335,
+        "n_H": 1790,
+        "ratio_H_over_omega": 0.088,
+        "ratio_within_septic_cohort": 1.0,
+        "source": "physionet_d0d1.json",
+        "treatment_of_non_reaching": "the official utility function scores non-septic stays on a separate false-alarm branch rather than entering them into an earliness mean, so no surrogate reference is created; earliness is reported on the septic cohort, where the ratio is 1.0 by construction",
+        "measured": true
+      }
+    ]
+  }
+}

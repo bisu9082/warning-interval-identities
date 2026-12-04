@@ -1,0 +1,261 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Quantities and the sets they are averaged over}
+\label{sec:sets}
+
+Reported warning intervals are averages, and two of the errors we document are
+errors about which events an average was taken over. We therefore fix notation
+for the sets before defining any estimator.
+
+$\Omega$ denotes the events in the corpus, with $|\Omega| = 160$. For each event
+$i$, $T_i$ is its duration and $t_{\mathrm{haz},i}$ the reference time against
+which earliness is scored. $H \subseteq \Omega$ denotes the events in which the
+tenability threshold is actually crossed, so that $t_{\mathrm{haz},i}$ is the
+crossing time; $|H| = 74$, and the remaining $|\Omega \setminus H| = 86$ events
+never become untenable. Section~\ref{sec:substitution} states what is used as a
+reference on those events.
+
+For a method $m$ and a given configuration and seed, $A_m \subseteq \Omega$
+denotes the events on which $m$ raises a sustained alarm, $L_m \subseteq A_m$
+those on which the alarm falls at or after $t_{\mathrm{haz}}$, $B_m = A_m
+\setminus L_m$ those on which it does not, and $S_m = \Omega \setminus A_m$ those
+on which no alarm is raised. Because an alarm cannot occur after a record ends,
+$L_m \subseteq H$ holds identically.
+
+We report alarm outcomes in four categories rather than three, because $B_m$
+combines two events with different operational meanings: an alarm raised before
+a threshold that is later crossed, and an alarm raised on an event where no
+threshold is ever crossed. The four categories are $B_m \cap H$, $L_m$,
+$A_m \setminus H$, and $S_m$, and they partition $\Omega$. The third of these is
+an alarm raised on an event that never became untenable, which in operational
+terms belongs with the alarm burden rather than with the warnings delivered,
+and which has no interval to a hazard because no hazard occurred.
+
+\subsection{The reference time and its substitution on non-crossing events}
+\label{sec:substitution}
+
+The event is defined by the fractional effective dose of carbon monoxide in the
+Purser form, accumulated on the native sampling of each record as
+$\mathrm{FED}(t) = \sum \mathrm{[CO]}\,(\mathrm{ppm})/35{,}000$ per minute, with
+$t_{\mathrm{haz}}$ the first time at which $\mathrm{FED} \ge \theta$ and
+$\theta = 1$ in the primary analysis. Carbon monoxide is the only toxic species
+measured in this corpus, which makes the definition a restriction rather than a
+simplification; Section~\ref{sec:limitations} returns to this.
+
+On the $86$ events where $\mathrm{FED}$ never reaches $\theta$ there is no
+crossing time (Fig.~\ref{fig:corpus}b). Our implementation substitutes the end of the record, so
+$t_{\mathrm{haz},i} = T_i$ for every event in $\Omega \setminus H$, which we
+verified holds for all 86. We state this explicitly because it is consequential
+and easily left implicit: on more than half the corpus the interval being
+averaged is the time from the alarm to the end of the test, not the time to
+untenability. Section~\ref{sec:scoperestrict} measures what that substitution
+does to the reported difference, and Section~\ref{sec:thetasweep} varies
+$\theta$ so that the fraction of events affected becomes an experimental
+variable rather than a fixed property of the corpus.
+
+\subsection{Four estimators of a warning interval}
+\label{sec:estimators}
+
+Let $t_{\mathrm{call},i}$ be the alarm time on event $i$, taken as $+\infty$
+when no alarm is raised, and define the signed interval
+$\ell_i = t_{\mathrm{haz},i} - t_{\mathrm{call},i}$. From identical alarm times
+we compute four summaries. $E_1$ is the mean of $\ell_i$ over $\Omega$ with
+silent events contributing zero. $E_2$ is the same with each $\ell_i$ clipped at
+zero before averaging. $E_3$ is the mean of $\ell_i$ over $B_m$, and $E_4$ the
+median over the same set. $E_3$ and $E_4$ are reported together with
+$|B_m| / |\Omega|$, since conditioning on a method's own successes otherwise
+rewards a method for alarming rarely.
+
+Two features of the implementation matter for what can be claimed about them.
+First, the clipping in $E_2$ is applied per seed, before the per-event average
+over seeds; clipping and averaging do not commute, so the identity of
+Section~\ref{sec:identity1} is exact for a single seed and approximate after
+seed averaging. We quote single-seed values whenever the identity's exactness is
+at issue. Second, $E_3$ and $E_4$ condition per seed and are then averaged
+across seeds with missing values skipped, so their conditioning set changes
+between seeds and no significance test is attached to them.
+
+\subsection{Identity for the estimator channel}
+\label{sec:identity1}
+
+For two methods $A$ and $B$ scored on the same alarm times, the difference
+between the unclipped and clipped summaries is carried entirely by late alarms:
+\begin{equation}
+\label{eq:bias}
+\Delta E_1 - \Delta E_2
+  = q_A \bar{o}_A - q_B \bar{o}_B ,
+\end{equation}
+where $q_m = |L_m| / |\Omega|$ is the late-alarm rate and $\bar{o}_m$ the mean
+overshoot $t_{\mathrm{call}} - t_{\mathrm{haz}}$ over $L_m$. Both factors grow
+with event duration, so their product is bounded only by how long the affected
+events happened to run. The denominator of $q_m$ is $|\Omega|$ and not $|H|$,
+which must be stated because the two differ by a factor of more than two in this
+corpus.
+
+\subsection{Identity for the measurement-scope channel}
+\label{sec:identity2}
+
+Because $E_1$ and $E_2$ are means over all of $\Omega$, the reported difference
+decomposes exactly into the parts contributed by events with and without a
+threshold crossing:
+\begin{equation}
+\label{eq:scope}
+\delta(\Omega) = w_H\, \delta(H) + w_N\, \delta(\Omega \setminus H),
+\qquad w_H = \frac{|H|}{|\Omega|}, \quad w_N = 1 - w_H ,
+\end{equation}
+with $w_H = 0.4625$ here. Equation~\eqref{eq:scope} is an identity rather than
+an approximation, and we report its residual so that closure is checkable. It
+isolates a channel with the opposite sign to the one in
+Equation~\eqref{eq:bias}: events without a reference enter the average through a
+substituted reference and can mask a difference rather than inflate it.
+
+The decomposition is available for $E_1$ and $E_2$ only. $E_3$ and $E_4$ average
+over $B_m$, whose size depends on the method being scored and on the seed, so
+the two parts carry weights that are neither fixed nor shared between the
+methods being compared and no exact weighted split exists. Where the conditional
+estimators are reported on $H$ alone we therefore state it as a separate
+calculation rather than as a component of the value on $\Omega$.
+
+\subsection{Corpus and representations}
+
+We use 160 records from the NIST Fire Calorimetry Database \cite{nistfcd},
+40 each of wood, polymer, textile and composite specimens, with four measured
+channels: heat release rate, carbon dioxide, carbon monoxide and smoke
+extinction. Durations run from 308 to 15{,}567~s with a standard deviation of
+the log duration of 0.78 (Fig.~\ref{fig:corpus}a).
+
+Two representations of the same records are compared. The temporal
+representation uses 23 descriptors: for each of the four channels, the time to
+peak, the rise rate, the running mean, the running standard deviation and the
+running maximum, together with three cross-channel descriptors. The static
+representation uses 7 descriptors formed from running maxima and ratios only. The
+comparison between them is a vehicle for examining the estimators and is not
+offered as a finding about which representation is preferable.
+
+\subsection{Alerting rule and classifier}
+
+At each scoring instant a random forest of 200 trees with balanced class weights
+is applied to the descriptors available at that instant. An alarm is raised at
+the first instant at which the predicted class equals the true class and the
+predicted probability is at least 0.6 on three consecutive scoring instants,
+which is a persistence criterion of length three at a confidence of 0.6.
+Models are fitted under stratified four-fold cross-validation, repeated over
+five seeds that vary both the fold assignment and the forest; per-event
+quantities are averaged over seeds before any summary is taken. Confidence
+intervals are bootstrap intervals over events with 2{,}000 resamples, and
+paired comparisons use the Wilcoxon signed-rank test. One alerting rule is
+examined throughout; thresholds and persistence requirements change both factors
+of Equation~\eqref{eq:bias}, so the magnitudes reported should not be read as
+constants.
+
+\subsection{The composite configuration, which differs from the factorial}
+\label{sec:composite}
+
+Two pipelines appear in this paper and they are not the same. The first is the
+composite configuration, which is the pipeline that produced the reported
+advantage being audited. The second is the factorial of the next section, which
+re-analyses the same corpus under controlled variation. The audit would be
+circular if the second were used to describe the first, so we state the
+differences.
+
+The composite configuration takes 20 temporal descriptors rather than 23,
+omitting the three cross-channel terms; it uses a random forest of 80 trees
+rather than 200; and it accumulates the carbon monoxide dose on the
+duration-normalised 301-point grid rather than on native sampling. The corpus,
+the class labels, the durations, the persistence criterion and the confidence
+threshold are identical in both.
+
+The last of those differences moves the reference time slightly. Both routes
+classify exactly the same 74 events as reaching the threshold, with no
+disagreement on any event, so $H$, $w_H$ and everything derived from them are
+unaffected. Among those 74 the crossing times differ by a median of 2.9~s and at
+most 19~s, which is the resampling error of integrating the dose on a coarser
+grid. Results quoted for the composite configuration therefore carry reference
+times that differ at that scale from those used in the factorial, and the two
+sets of values are reported separately rather than pooled.
+
+\subsection{Factorial over three protocol choices}
+
+Three choices that sit between the records and a reported interval are crossed.
+C1, the resampling scheme, is either a duration-normalised grid of 301 points,
+so that sample spacing is a function of the eventual duration, or an absolute
+grid at 10~s spacing. C2, the feature time axis, expresses timing descriptors
+either as a fraction of the eventual duration or in elapsed seconds. C3, the
+evaluation schedule, scores either at 37 fractions of each event or on a fixed
+60~s wall clock. Crossing the three gives eight configurations, and each is
+summarised by the four estimators of Section~\ref{sec:estimators}, for 32
+reported differences from one corpus, one classifier and one alerting rule.
+
+\subsection{Restriction to events with a reference, and a size-matched control}
+\label{sec:scoperestrict}
+
+The alarm process does not use $t_{\mathrm{haz}}$: an alarm is decided from the
+persistence criterion alone, and the reference is subtracted
+only afterwards. Alarm times are therefore valid for any choice of reference
+set or threshold, and the restriction to $H$ requires no model to be refitted.
+We re-apply the estimator definitions unchanged to the deposited alarm times,
+first over $\Omega$ as a reproduction check against the primary analysis and
+then over $H$.
+
+Because $|H| < |\Omega|$, a wider spread of reported differences on $H$ could
+follow from the smaller sample alone. We separate the two by drawing 2{,}000
+random subsets of $\Omega$ of size $|H|$ and recomputing the same summaries on
+each, which gives a reference distribution for the span and for the estimator
+channel under size reduction with no restriction on the reference.
+
+\subsection{Threshold sweep}
+\label{sec:thetasweep}
+
+Equation~\eqref{eq:scope} predicts that raising $w_H$ reduces the contribution
+of the substituted-reference events and moves $\delta(\Omega)$ toward
+$\delta(H)$. We test the prediction by recomputing $t_{\mathrm{haz}}$ and
+membership of $H$ at eight tenability thresholds from $\theta = 0.2$ to
+$\theta = 3.0$, on native sampling and with the same loader and dose form, and
+re-aggregating the deposited alarm times at each. At $\theta = 1$ the
+recomputation must return the reference times used in the primary analysis
+exactly; we report that check and the sweep is only interpreted if it passes.
+Because $|H|$ falls as $\theta$ rises, event counts are reported alongside every
+value and no claim is made about quantities whose dependence on $\theta$ is
+confounded with the change in sample size.
+
+\subsection{Simulation with a known answer}
+\label{sec:mc}
+
+A single corpus cannot supply a known true difference, so we add a generator in
+which one is fixed by construction. Event durations are drawn as
+$T \sim M \exp(\mathcal{N}(0,\sigma))$ with median $M = 2{,}000$~s, and the
+reference time is $t_{\mathrm{haz}} = \rho T$ with $\rho \sim U(0.2, 0.8)$. For
+each of two detectors, a late alarm occurs with probability
+$q_X(T) = \min\{q_{0X} (T/M)^{\gamma}, 1\}$, which couples failure to event
+length through the exponent $\gamma$, and is placed uniformly in
+$(t_{\mathrm{haz}}, T)$; otherwise an early alarm occurs with probability $p_X$
+at a lead drawn from $\mathrm{Exp}(\lambda_X)$ truncated at
+$0.95\,t_{\mathrm{haz}}$. The true conditional advantage is
+$\lambda_B - \lambda_A$ and is therefore known. We set
+$\lambda_A = \lambda_B = 300$~s for the null case, $q_{0A} = 0.12$,
+$q_{0B} = 0.07$, $p_A = 0.55$ and $p_B = 0.50$, and sweep $\sigma$ and $\gamma$
+with $n = 20{,}000$ events over 12 repetitions per point. A validation case sets
+$\lambda_B = 450$~s so that the true advantage is $+150$~s.
+
+\subsection{Whole-record classification reference}
+\label{sec:wholerecord}
+
+To separate the ordering of the two representations as streaming detectors from
+their discriminative content, we also score them as an ordinary classification
+problem on complete records, using the same 23 and 7 descriptors evaluated at
+the end of each record on an absolute 10~s grid with elapsed-second timing.
+Macro-F1 is computed under stratified four-fold cross-validation over five
+seeds, with bootstrap intervals from 2{,}000 resamples and a paired $t$-test
+across folds.
+
+\subsection{Reproducibility}
+
+Every number quoted in this paper is produced by a deposited script and recorded
+in a deposited result file, and the mapping between the two is kept in a
+quantity dictionary that names, for each reported value, its definition, the set
+it is averaged over, its seed convention and the file and key it is read from. A
+checking script re-reads every value from its source and fails on any
+disagreement. The dictionary exists because two quantities in this analysis are
+easy to conflate, the rate at which a method is silent and the rate at which the
+corpus provides no reference, and we conflated them once during drafting.

@@ -1,0 +1,31 @@
+{
+  "config": "composite configuration, seed 0, n = 160 fires",
+  "E1_unclipped": {
+    "static": 74.99929166666666,
+    "dynamic": 365.48479166666664,
+    "delta": 290.4855
+  },
+  "E2_clipped": {
+    "static": 332.5105208333333,
+    "dynamic": 445.6217291666667,
+    "delta": 113.11120833333337
+  },
+  "delta_E1_minus_delta_E2": 177.37429166666664,
+  "late_alarms": {
+    "static": {
+      "q": 0.125,
+      "n": 20,
+      "mean_overshoot_s": 2060.0898333333334,
+      "worst_s": -9309.92
+    },
+    "dynamic": {
+      "q": 0.075,
+      "n": 12,
+      "mean_overshoot_s": 1068.4925,
+      "worst_s": -3352.7733333333335
+    }
+  },
+  "identity_rhs_q_times_overshoot": 177.3742916666667,
+  "residual_s": -5.684341886080802e-14,
+  "share_of_delta_from_estimator": 0.6106132377232827
+}

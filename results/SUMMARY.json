@@ -1,0 +1,139 @@
+{
+  "F1_seed_fragility": {
+    "published_seed0_delta": 290.5,
+    "published_p": 0.0067,
+    "across_10_seeds_mean": 205.8,
+    "sd": 76.7,
+    "range": [
+      88.1,
+      310.3
+    ],
+    "seeds_significant": "4/10"
+  },
+  "F2_estimator_effect_s": 119.0,
+  "F2_within_legacy": {
+    "unclipped": 290.5,
+    "clipped": 113.1,
+    "p_unclipped": 0.0067,
+    "p_clipped": 0.0653
+  },
+  "F3_main_effects_on_delta": {
+    "E1_unclipped": {
+      "resample": 42.3,
+      "feature": 141.8,
+      "grid": 19.8,
+      "range": 195.6,
+      "mean_delta": 22.1
+    },
+    "E2_clipped": {
+      "resample": 37.6,
+      "feature": 84.5,
+      "grid": 16.4,
+      "range": 133.8,
+      "mean_delta": -96.9
+    },
+    "E3_cond_mean": {
+      "resample": 65.9,
+      "feature": 56.5,
+      "grid": 43.7,
+      "range": 160.3,
+      "mean_delta": -126.3
+    },
+    "E4_cond_median": {
+      "resample": 111.9,
+      "feature": -63.9,
+      "grid": 51.0,
+      "range": 249.5,
+      "mean_delta": -92.2
+    }
+  },
+  "F4_leakfree_cells": {
+    "A_sc_fix": {
+      "E2": {
+        "dyn": 332.0,
+        "sta": 489.9,
+        "delta": -157.9,
+        "p": 0.021,
+        "ci": [
+          -260.3,
+          -68.2
+        ]
+      },
+      "E3": {
+        "dyn": 879.6,
+        "sta": 1079.1,
+        "delta": -199.5,
+        "win_dyn": 0.377,
+        "win_sta": 0.454
+      }
+    },
+    "A_sc_rel": {
+      "E2": {
+        "dyn": 331.0,
+        "sta": 474.5,
+        "delta": -143.5,
+        "p": 0.0148,
+        "ci": [
+          -238.0,
+          -58.8
+        ]
+      },
+      "E3": {
+        "dyn": 897.1,
+        "sta": 1066.1,
+        "delta": -168.9,
+        "win_dyn": 0.369,
+        "win_sta": 0.445
+      }
+    }
+  },
+  "F5_delta_span": {
+    "max": 118.1,
+    "min": -223.0,
+    "span": 341.1
+  },
+  "negative_lead_fires": {
+    "static": 20,
+    "dynamic": 12,
+    "worst_static_s": -9310.0,
+    "n_total": 160
+  },
+  "MC": {
+    "design": "T~lognormal(median 2000s, sigma); t_haz=rho*T rho~U(.2,.8); late-call prob q0*(T/M)^gamma; early lead~Exp(lam) truncated",
+    "note_E3_identity": "E3 (conditional mean) is the same estimand as the oracle by construction, so its exact recovery is an identity, not evidence",
+    "true_zero_advantage": {
+      "oracle": 2.7,
+      "E1": 78.0,
+      "E2": -0.6,
+      "E4": 1.4
+    },
+    "true_small_67s": {
+      "oracle": 67.0,
+      "E1": 107.1,
+      "E2": 28.4,
+      "E4": 52.2
+    },
+    "true_large_171s": {
+      "oracle": 171.2,
+      "E1": 154.2,
+      "E2": 75.5,
+      "E4": 134.3
+    },
+    "E1_error_nonmonotone": "+75.3 when truth~0, +40.1 at truth 67, -17.0 at truth 171 (manufactures nulls, masks real effects)",
+    "sigma_sweep_true_zero": {
+      "0.2": 21.7,
+      "0.4": 29.3,
+      "0.6": 46.2,
+      "0.78": 77.3,
+      "1.0": 115.7,
+      "1.2": 147.3,
+      "1.5": 181.0
+    },
+    "at_real_sigma_0.78": {
+      "oracle": 1.9,
+      "E1": 77.3,
+      "E2": -2.0
+    },
+    "length_bias_required": "at gamma=0 E1 reaches only +70 at sigma 1.5; at gamma=1 it reaches +177"
+  }
+}

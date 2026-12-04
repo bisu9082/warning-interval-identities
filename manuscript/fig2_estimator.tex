@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig2_estimator.pdf}
+\caption{The estimator channel in the composite configuration. Every panel uses
+the composite pipeline of Section~\ref{sec:composite}, with 20 temporal
+descriptors and 80 trees, and none of these values is pooled with the factorial
+results of Figure~\ref{fig:factorial}.
+(a)~The reported advantage across ten split and model seeds. The dashed line is
+the mean and the band one standard deviation. Seeds marked with an asterisk
+reach $p < 0.05$, and four of ten do. Seed~0, which produced the 290.5~s value
+that the audit begins from, sits near the top of the range.
+(b)~The four per-method summaries at seed~0. $E_1$ carries a late alarm into the
+mean as a negative interval, $E_2$ clips it at zero, and the alert times are
+identical in both. The difference between the two differences is accounted for
+exactly by the late-alarm rate and the mean overshoot through
+Equation~\eqref{eq:bias}, with a residual at the scale of floating-point
+precision.
+(c)~Per-event signed intervals for the two representations. The mass near zero
+is events on which no alarm is raised, which contribute zero to $E_1$ and $E_2$
+alike. The negative tail is the 20 and 12 late alarms, and it is the whole of
+what separates the two estimators. The largest single overshoot is 9{,}310~s, on
+an event lasting 15{,}016~s.
+(d)~Overshoot of each late alarm against the duration of the event it occurred
+on, with the line marking an overshoot equal to the full duration. Late alarms
+fall on longer events and their overshoots scale with those durations, which is
+why the two factors of Equation~\eqref{eq:bias} grow together rather than
+independently.}
+\label{fig:estimator}
+\end{figure}

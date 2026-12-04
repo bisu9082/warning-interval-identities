@@ -1,0 +1,40 @@
+\section{Conclusions}
+\label{sec:conclusions}
+
+A reported warning interval is an average, and two of the things that can go
+wrong with it are errors about the reference the average is taken against rather
+than about the detector being evaluated. We derived each as an exact identity
+and verified both on one set of alarm times that was never recomputed.
+
+Carrying late alarms into a mean as negative intervals adds a term equal to the
+late-alarm rate times the mean overshoot, a quantity bounded only by how long
+the affected units ran. Giving units that never reach the threshold a
+substituted reference adds a second term, weighted by the fraction of such
+units, which in this corpus pulled every reported difference in the same
+direction and concealed rather than created the effect. The two channels have
+opposite signs, which is why examining either alone is insufficient.
+
+Three consequences follow for practice. A reported interval cannot be compared
+across papers unless the treatment of late alarms is stated, because identical
+alarm times gave summaries differing by 177~s here. A summary over a corpus
+understates the sensitivity of the comparison when part of the corpus carries a
+substituted reference, by a factor of more than two in our case. And the
+threshold that defines the reference is an engineering choice that changed which
+of two methods was reported as faster, from $+130$ to $-51$~s across a defensible
+range, with no change to any alarm time.
+
+None of this asks for a better detector. It asks that the reference, the set
+averaged over, and the summary applied to them be reported as the choices they
+are. The reporting items of Section~\ref{sec:convention} are checkable from a
+methods section, and the three screening quantities of
+Section~\ref{sec:criterion}, the dispersion of the log time scale, the
+association between time scale and failure to warn, and the reach ratio, are
+computable from a corpus before any model is fitted.
+
+The empirical side rests on one corpus, and the direction of the second channel
+is a property of this one rather than a general result. What would extend it is
+a second population with observation continued past the event and a reach ratio
+high enough to separate the two channels instead of confounding them. The
+identities themselves hold wherever a warning interval is averaged in absolute
+time against a reference that moves from unit to unit, which is the setting
+operational arguments about early warning are made in.

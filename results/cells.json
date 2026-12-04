@@ -1,0 +1,21 @@
+{
+  "L1": {
+    "cell": "L1 legacy: normL+fracT+rel",
+    "resamp": "normL",
+    "feat": "fracT",
+    "grid": "rel",
+    "param": 37,
+    "mean_windows": 37.0,
+    "lead_dyn": 376.2,
+    "lead_sta": 400.3,
+    "delta": -24.1,
+    "ci95": [
+      -91.5,
+      43.6
+    ],
+    "p": 0.6686,
+    "cov_dyn": 0.471,
+    "cov_sta": 0.505,
+    "sec": 16.4
+  }
+}

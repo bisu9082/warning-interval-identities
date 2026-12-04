@@ -1,0 +1,23 @@
+\begin{abstract}
+An early-warning system is judged by the interval it delivers before a monitored
+unit reaches an unacceptable condition. Prognostics has measured that interval
+for two decades, but its metrics presuppose a reference: the true remaining time,
+known for every unit at every scored instant. A run-to-failure test supplies it;
+a hazard threshold does not, because units that never reach the threshold have
+no such time. Using 160 fire calorimetry records with durations from 308 to
+15{,}567~s, we show that two channels then act on a reported warning interval,
+both through the reference rather than through the detector, and we derive each
+as an exact identity on one fixed set of alarm times. The first attributes the
+difference between carrying late alarms as negative intervals and clipping them
+at zero to the late-alarm rate times the mean overshoot, closing to a residual
+of $-5.7 \times 10^{-14}$~s. The second decomposes a reported difference into
+the parts contributed by units with and without a reference, closing exactly in
+all sixteen cases. The two have opposite signs: the first inflates a reported
+difference, the second conceals it. Crossing three protocol choices with four
+estimators gives 32 reported differences spanning 341~s and changing sign;
+restricted to the 74 units where the reference exists the span is 780~s, beyond
+the range of 2000 size-matched random subsets. Lowering the tenability threshold
+closes that gap monotonically, as the second identity predicts, while the
+difference reported over all units changes sign from $+130$ to $-51$~s. Neither
+channel is visible in a model.
+\end{abstract}

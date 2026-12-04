@@ -1,0 +1,198 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{A composite configuration and its fragility}
+
+The values in this subsection and the next come from the composite
+configuration of Section~\ref{sec:composite}, which is the pipeline that
+produced the advantage being audited, and not from the factorial. The two are
+reported separately throughout.
+
+Run with the duration-dependent settings of C1 to C3 and summarised by $E_1$, the
+comparison reports that the temporal representation alerts 290.5~s earlier than
+the static one, at $p = 0.0067$ (Fig.~\ref{fig:estimator}a). Repeating the identical procedure across ten
+split and model seeds gives a mean difference of 205.8~s with a standard
+deviation of 76.7~s, a range from 88.1 to 310.3~s, and significance at the 5\%
+level in four of the ten seeds. The seed that produced 290.5~s sits near the top
+of that range.
+
+\subsection{The estimator channel closes exactly}
+\label{sec:res:identity1}
+
+Within that configuration, clipping negative intervals at zero moves the
+difference from 290.5~s to 113.1~s, a change of 177.4~s, with no change to any
+alarm time (Fig.~\ref{fig:estimator}b). Under the static representation $|L_m| = 20$, so $q = 0.125$, with a
+mean overshoot of 2{,}060.1~s and a largest overshoot of 9{,}309.9~s. Under the
+temporal representation $|L_m| = 12$, so $q = 0.075$, with a mean overshoot of
+1{,}068.5~s. Substituting into Equation~\eqref{eq:bias},
+$0.125 \times 2{,}060.1 - 0.075 \times 1{,}068.5 = 177.4$~s, and the residual is
+$-5.68 \times 10^{-14}$~s. The identity closes to floating-point precision.
+
+The whole of the reported advantage above the clipped value is therefore carried
+by 32 late alarms out of 320 event-method pairs, through a penalty whose size is
+set by how long those particular events happened to run.
+
+\subsection{Thirty-two reported differences from one corpus}
+
+From here onward every value comes from the factorial pipeline of
+Section~\ref{sec:methods}, with 23 temporal descriptors and 200 trees, and none
+is pooled with the composite values above. The configuration nearest to the
+composite one, which shares its three protocol settings, reports $+118.1$~s
+under $E_1$ rather than the 290.5~s above, which is the scale of the difference
+the two pipelines make.
+
+Crossing C1 to C3 and applying the four estimators gives 32 reported
+differences (Fig.~\ref{fig:factorial}a and Table~\ref{tab:factorial}), which
+span 341.1~s, from $+118.1$ to $-223.0$~s, and change sign.
+Five of the 32 report the temporal representation as earlier.
+
+Main effects on the reported difference, averaged over the remaining factors
+(Fig.~\ref{fig:factorial}c), do not fall in one fixed order. Under $E_1$ the feature time axis contributes
+$+141.8$~s, the resampling scheme $+42.3$~s and the evaluation schedule
+$+19.8$~s; under $E_2$ the same ordering holds with smaller magnitudes, $+84.5$,
+$+37.6$ and $+16.4$~s. Under the two conditional estimators the resampling
+scheme becomes the largest of the three protocol channels, $+65.9$~s under $E_3$
+and $+111.9$~s under $E_4$, and under $E_4$ the feature time axis reverses to
+$-63.9$~s. The estimator channel, taken as the mean difference between the $E_1$
+and $E_2$ columns, is 119.0~s, larger than any of the three protocol channels
+under $E_1$ except the feature axis and larger than all three under $E_2$.
+
+Two statements hold across all four estimators. The evaluation schedule is the
+smallest of the four channels in every case, and it is also the only one of the
+four that a reader can see in a methods section, because the others are
+preprocessing and reporting decisions. A reviewer who checks that a model was
+scored on a deployable schedule, and checks nothing else, has inspected the
+weakest channel.
+
+\subsection{Two thirds of the reported early alarms are alarms without a hazard}
+\label{sec:res:categories}
+
+Under the configuration we regard as sound, and averaged over five seeds, the
+four categories of Section~\ref{sec:sets} divide $\Omega$ as follows
+(Fig.~\ref{fig:factorial}e). For the
+temporal representation, 0.128 of events receive an alarm before a threshold
+that is later crossed, 0.051 receive a late alarm, 0.250 receive an alarm on an
+event in which the threshold is never crossed, and 0.571 receive none. For the
+static representation the same four figures are 0.149, 0.129, 0.305 and 0.418.
+
+The three-way split that preceded this one reported the first and third
+categories together, as 0.378 and 0.454 respectively. Roughly two thirds of what
+that split counted as early alarms are alarms on events that never became
+untenable, and those alarms have no interval to a hazard. The conditional
+estimators $E_3$ and $E_4$ average over that combined set, so about two thirds
+of their conditioning mass is events carrying a substituted reference.
+
+\subsection{Restricting to events with a reference makes the effect larger}
+\label{sec:res:scope}
+
+Re-applying the estimator definitions to the deposited alarm times reproduces all
+32 values on $\Omega$ exactly, so the comparison with $H$ is not confounded by a
+change of convention. Restricted to the 74 events in $H$ (Fig.~\ref{fig:factorial}b, right block of
+Table~\ref{tab:factorial}), the 32 differences span 780.1~s rather than
+341.1~s, the estimator channel is 257.3~s rather than
+119.0~s, and nine of the 32 cells report the temporal representation as earlier
+rather than five. The effect is more than twice as large on the events where the
+reference quantity is defined.
+
+Equation~\eqref{eq:scope} accounts for this, and closes with a residual of zero
+in all sixteen $E_1$ and $E_2$ decompositions (Fig.~\ref{fig:threshold}d). The term from the non-crossing
+events is negative in all eight configurations, between $-71.8$ and $-161.7$~s
+under $E_1$, so those events pull every reported difference toward the static
+representation. In the first configuration, for instance,
+$118.1 = 156.7 + (-38.6)$~s, where the first part is $w_H \delta(H)$ with
+$\delta(H) = 338.7$~s. The substituted reference does not create the difference.
+It conceals it.
+
+Because $|H| < |\Omega|$, we checked that this is not an artefact of the smaller
+sample. Over 2{,}000 random subsets of $\Omega$ of size 74 (Fig.~\ref{fig:factorial}d),
+the span averages
+398.7~s with a standard deviation of 107.9~s and a 95\% range of
+[225.3, 625.9]~s, and the estimator channel averages 118.0~s with a standard
+deviation of 57.0~s. One subset of the 2{,}000 reached a span as large as that of
+$H$ and three reached as large an estimator channel, and the largest span among
+them was 803.1~s, above the 780.1~s of $H$. The tail is therefore not empty, and
+we give the counts, 1 and 3 of 2{,}000, rather than a bare zero: at 200 subsets
+neither count had yet appeared.
+
+\subsection{The dilution is governed by the threshold}
+\label{sec:res:theta}
+
+Recomputing the reference at $\theta = 1$ returns the times used above with a
+maximum absolute difference of zero and no change of membership in $H$, so the
+sweep across $\theta$ varies only the quantity intended.
+
+As $\theta$ falls, $w_H$ rises (Fig.~\ref{fig:threshold}a) and the gap between
+$\delta(H)$ and $\delta(\Omega)$ closes monotonically
+(Fig.~\ref{fig:threshold}c): at $\theta = 3.0$, with
+$w_H = 0.1375$ on 22 events, the gap is 739.3~s; at $\theta = 1.0$, with
+$w_H = 0.4625$ on 74 events, it is 167.1~s; at $\theta = 0.2$, with
+$w_H = 0.9250$ on 148 events, it is 8.9~s. The correlation between $w_H$ and the
+gap across the eight thresholds is $-0.93$. This is the behaviour
+Equation~\eqref{eq:scope} predicts, and it was predicted before being measured.
+
+The reported difference on $\Omega$ also changes sign across the sweep, from
+$+129.6$~s at $\theta = 0.2$ to $-51.3$~s at $\theta = 3.0$
+(Fig.~\ref{fig:threshold}b). The alarm times are
+identical throughout; only the tenability threshold differs. Which of the two
+representations is reported as faster is therefore a function of a threshold
+that the analyst selects, and selecting a stricter threshold as a safety margin
+is a defensible engineering choice that reverses the conclusion.
+
+We do not claim a dependence of the span on $\theta$, because $|H|$ falls from
+148 to 22 across the sweep and the two effects are confounded.
+
+\subsection{Three benchmarks and their reach ratios}
+\label{sec:res:benchmarks}
+
+The ratio $w_H$ is a property of a corpus and a threshold, and it differs
+sharply across the public benchmarks adjacent to this problem
+(Fig.~\ref{fig:corpus}d, Table~\ref{tab:benchmarks}). In the 709
+training units of the four C-MAPSS turbofan degradation partitions, every unit is
+carried to failure, so $w_H = 1$ and no substitution can arise; the same
+property means post-event overshoot is identically zero and the late branch of
+any asymmetric score is never exercised. In the clinical early-warning
+benchmark, 1{,}790 of 20{,}335 stays reach the onset criterion, so $w_H = 0.088$,
+yet no substituted reference arises because the official scoring function places
+unaffected stays on a separate false-alarm branch rather than entering them into
+an earliness average; earliness is reported on the affected cohort, where the
+ratio is 1 by construction. For affected units that benchmark records at most
+four hours past onset, and four hours for 63.1\% of them, against stays running
+to 336~hours, and its scoring function bounds the late penalty at a constant.
+
+Our corpus is the case that neither avenue protects: $w_H = 0.4625$, with the
+non-crossing events given a substituted reference and entered into the same
+average. A low reach ratio is not by itself the problem. The problem is a low
+reach ratio combined with a substituted reference.
+
+\subsection{Simulation with a known answer}
+\label{sec:res:mc}
+
+In the generator the two detectors are given identical mean early leads, so the
+true conditional advantage is zero by construction. At $\sigma = 0.2$ the
+unclipped mean reports $+21.7$~s against an oracle reading of $+0.7$~s
+(Fig.~\ref{fig:mc}a); at
+$\sigma = 0.78$, the value measured in the corpus, it reports $+77.3$~s against
+$+1.9$~s; at $\sigma = 1.5$ it reports $+181.0$~s against $+7.2$~s. The clipped
+mean stays between $-5.4$ and $+3.3$~s throughout and the conditional median
+between $-0.7$ and $+4.9$~s.
+
+Varying the true advantage at the corpus dispersion separates inflation from
+attenuation (Fig.~\ref{fig:mc}c). When the oracle advantage is $+2.7$~s the unclipped mean reports
+$+78.0$~s, an error of $+75.3$~s. When it is $+67.0$~s the unclipped mean
+reports $+107.1$~s. When it is $+171.2$~s the unclipped mean reports $+154.2$~s,
+an error of $-17.0$~s. The clipped mean errs in one direction only, understating
+by 3.3, 38.6 and 95.7~s in the same three cases, and the conditional median
+tracks the oracle while compressing it. An estimator that overstates a null and
+understates a real effect cannot be corrected by a constant adjustment, and the
+direction of its error is not recoverable from the reported value alone.
+
+\subsection{Discriminative content does not explain the ordering}
+\label{sec:res:wholerecord}
+
+Scored on complete records as an ordinary classification problem, with the
+design of Section~\ref{sec:wholerecord}, the temporal representation reaches a
+macro-F1 of 0.692 with a bootstrap interval of [0.662, 0.722] against 0.657
+with [0.628, 0.690] for the static one, a difference of 0.035 with an interval
+of [0.006, 0.064], $d = 0.503$ and paired $p = 0.030$. The representation that
+is better at naming the material from a finished record is not thereby faster to
+commit during the record, and neither ordering follows from the other.

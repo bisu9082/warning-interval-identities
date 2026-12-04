@@ -1,0 +1,109 @@
+\subsection{Limitations}
+\label{sec:limitations}
+
+\paragraph{One corpus, and what the simulation does and does not replace.}
+The empirical demonstration uses one corpus of 160 bench and intermediate scale
+calorimetry records. The generator supplies what a single corpus cannot, a known
+answer and a controlled sweep, but it is a generator rather than a physical fire
+model, and the agreement between its mechanism and the corpus rests on the
+identity of Equation~\eqref{eq:bias} rather than on independent validation. A
+second corpus is the natural next step, and the properties it would need are
+specific: observation continued past the reference event, so that overshoot is
+recorded, and a reach ratio high enough that the measurement-scope channel can
+be separated from the estimator channel rather than confounded with it. Full
+stays from a clinical early-warning cohort, which are not truncated at onset,
+and full-scale fire campaigns that instrument compartments over complete fires
+\cite{welch2007bre,hidalgo2019malveira,rush2021tisova} both satisfy the first
+condition.
+
+\paragraph{The direction of the measurement-scope channel is not established in
+general.}
+Equation~\eqref{eq:scope} is an identity and holds for any corpus. What is not
+general is the sign we measured. The term from units without a reference was
+negative in all eight configurations here, so including those units reduced the
+reported difference, but that follows from two contingent facts: the substituted
+reference is the unit's own duration, and the static representation alarmed on
+more of those units than the temporal one. A corpus with a different
+substitution rule, or with the alarm asymmetry reversed, could show the opposite
+sign at the same reach ratio. We report the ratio as a measure of exposure and
+the decomposition as the way to determine direction, and we do not offer the
+sign as a finding that transfers.
+
+\paragraph{The identity is exact for a single seed only.}
+Because clipping is applied per seed before the average over seeds, and the two
+operations do not commute, Equation~\eqref{eq:bias} closes to floating-point
+precision on a single seed and to within a few percent after seed averaging.
+Every claim about the identity's exactness in this paper is made on single-seed
+values, and we have not derived the size of the averaging discrepancy
+analytically.
+
+\paragraph{The event definition restricts the reach ratio.}
+The reference event is defined by the fractional effective dose of carbon
+monoxide alone, which is the only toxic species measured in this corpus. That is
+a restriction rather than a simplification. Carbon monoxide yield depends on
+compartment conditions rather than on the fuel alone
+\cite{gottuk1995coproduction}, its transport to a remote occupant is a modelling
+problem in itself \cite{cheung2023cotransport}, and incapacitation in real fires
+involves irritants and other asphyxiants alongside it
+\cite{kaplan1984toxicity,paul2008nox,tang2024tunneltoxicity}, which is why
+standardised apparatus for multi-species yields exists
+\cite{handlovicova2026tubefurnace}. A multi-species definition would move the
+reference earlier for some materials and would raise the reach ratio, which by
+Section~\ref{sec:res:theta} would reduce the dilution. The reach ratio of 0.4625
+reported here is therefore a property of this event definition and not of the
+corpus alone.
+
+\paragraph{One alerting rule, and an unresolved trade.}
+One alerting rule is examined, a persistence criterion of length three at a
+confidence of 0.6. Thresholds and persistence requirements change the alert rate
+and through it both factors of Equation~\eqref{eq:bias}, so the magnitudes
+reported here should not be read as constants. One classifier family is used.
+Relatedly, the threshold sweep shows that lowering the tenability threshold
+reduces the dilution, but a lower threshold also makes an alarm easier to earn
+and so raises the alarm burden. We did not quantify that second effect, so the
+two cannot be traded against each other on the evidence presented, and
+Section~\ref{sec:convention} deliberately stops at requiring the threshold and
+the ratio to be reported.
+
+\paragraph{The reporting audit is bounded by what could be screened.}
+Our survey of how earliness is reported in fire early-warning work covers eight
+on-target papers and is biased by publisher. Abstracts are available through
+Crossref for one of the two principal venues and absent for the other, so the
+venue we could not screen is absent from the count rather than represented in
+it. Abstract-level screening also under-counts papers that report a quantity
+only in their results section. The count is a lower bound on a partial
+population, and we draw from it only the negative conclusion that the quantity
+is not yet in common use, not any claim about a specific published result.
+
+\paragraph{Benchmark structure is characterised, not audited exhaustively.}
+We measure the reach ratio and the post-event observation window for two public
+benchmarks besides our own corpus, and we read their scoring definitions from
+their official documentation. We did not screen the entries submitted to the
+clinical challenge, nor the full population of papers using either benchmark.
+The run-to-failure property of the turbofan collection is taken from the
+peer-reviewed benchmarking account of that collection
+\cite{ramasso2014cmapss} rather than from the original data documentation. For
+field prognostics the corresponding ratio is unknown to us: a reach ratio of one
+in that collection is a property of a run-to-failure experiment, and operating
+fleets contain units replaced before failure and units still running, for which
+the question of what reference they receive is open.
+
+\paragraph{Verification of the reference list has two independent paths, not
+three.}
+Every citation added for this paper was built from Crossref metadata and the
+load-bearing entries were checked a second time against publisher landing pages.
+A third independent verification service we have used previously was
+unavailable, so no third path was applied. Two entries carry a publication year
+that disagrees with the Crossref deposit date, which reflects retroactive
+registration of older articles rather than an error in the citation; the basis
+for the year we use is recorded with the deposited verification log.
+
+\paragraph{A precedence question we could not close.}
+Asymmetric scoring of late predictions is standard in prognostics, and
+Section~\ref{sec:tolerance} argues that such a score inherits rather than
+removes the unbounded term. Whether that observation has been published before,
+specifically as a criticism that the standard challenge score is dominated by a
+small number of units, we were unable to establish: the queries available to us
+returned no such work, and the conference proceedings where it would most likely
+appear are poorly indexed for full-text search. We state the argument as ours
+while flagging that the search was inconclusive rather than negative.

@@ -1,0 +1,45 @@
+{
+  "purpose": "Evidence for Introduction 1.1: how 'lead time' is actually used in fire early-warning ML. Requested by EDITOR-PASS on outline v1 because the original claim rested on titles only.",
+  "collected": "2026-11-14",
+  "entries": [
+    {
+      "key": "fsj_flashover_ews",
+      "title": "Early warning signals of flashover in compartment fires",
+      "venue": "Fire Safety Journal", "volume": "150", "page": "104264", "year": 2024,
+      "doi": "10.1016/j.firesaf.2024.104264",
+      "doi_verified": "CrossRef journals/0379-7112 bibliographic query",
+      "evidence_level": "verbatim abstract fetched from publisher page",
+      "corpus": "FDS simulation and the fire calorimetry database provided by NIST",
+      "lead_time_usage": "qualitative earliness only",
+      "verbatim": "The dynamical marker was found to increase prior to a rise in the HRR signal on its own ... the dynamical marker exhibited a significant rise before the transition to flashover, confirming its potential as an early warning signal.",
+      "note": "No numeric warning time, no estimator, no corpus-level earliness statistic. Uses the same NIST calorimetry corpus as the present work."
+    },
+    {
+      "key": "fsj_flashover_dl",
+      "title": "Real-time forecast of compartment fire and flashover based on deep learning",
+      "venue": "Fire Safety Journal", "volume": "130", "page": "103579", "year": 2022,
+      "doi": "10.1016/j.firesaf.2022.103579",
+      "doi_verified": "CrossRef bibliographic query, container-title Fire Safety Journal",
+      "evidence_level": "abstract level via search snippets from two repositories (PolyU, NIST); verbatim fetch pending Step 7",
+      "lead_time_usage": "forecast horizon fixed in advance",
+      "reported": "flashover forecast at a 20 s lead time; AUC 0.93 at 10 s lead, 0.87 at 20 s lead; temperature predicted 30 s ahead with relative error under 10 percent",
+      "note": "Lead time is a design parameter, not a measured outcome. Value reported is accuracy AT a horizon."
+    },
+    {
+      "key": "tust_tunnel_dualagent",
+      "title": "Smart real-time forecast of transient tunnel fires by a dual-agent deep learning model",
+      "venue": "Tunnelling and Underground Space Technology", "volume": "129", "page": "104631", "year": 2022,
+      "doi": "10.1016/j.tust.2022.104631",
+      "doi_verified": "CrossRef bibliographic query; NOT Fire Safety Journal (a search result had mislabelled the venue)",
+      "evidence_level": "abstract level via search snippet",
+      "lead_time_usage": "forecast horizon fixed in advance",
+      "reported": "a lead time of 30 s is adopted, chosen because accuracy falls as lead time grows"
+    }
+  ],
+  "gap_statement": "In fire early-warning machine learning, 'lead time' predominantly names a forecast horizon selected by the designer, and the reported quantity is accuracy at that horizon. Where earliness itself is claimed, it is reported qualitatively. Neither usage is an outcome statistic measured per event against a physical hazard threshold and averaged over a corpus. The present work computes that third quantity and shows that its reported value is governed by estimator and protocol choices for which the field has no convention.",
+  "unverified_items_for_step7": [
+    "fsj_flashover_dl verbatim abstract",
+    "tust_tunnel_dualagent verbatim abstract",
+    "whether any fire ML paper reports a corpus-averaged alarm-to-event interval"
+  ]
+}

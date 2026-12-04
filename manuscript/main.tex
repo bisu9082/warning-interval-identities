@@ -1,0 +1,94 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+
+% float placement: tables and figures go with the paragraph that first cites
+% them rather than being pushed to the end
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\journal{Reliability Engineering \& System Safety}
+
+%% Highlights (also supplied as highlights.tex, each item <= 85 characters)
+%% - Two exact identities govern a reported warning interval, both via the reference
+%% - Late alarms add late-alarm rate times mean overshoot; residual -5.7e-14 s
+%% - Units without a reference get a substituted one and conceal the difference
+%% - Restricting to units with a reference doubles the span, 341 s to 780 s
+%% - The tenability threshold changes which method is reported as faster
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Two identities govern a reported warning interval: the estimator and the
+set it is averaged over}
+
+\author[snu]{Jeongyun Kim}
+\author[kma]{Doo-Hee Lee}
+\author[cbrn]{Jin Yoo}
+\author[cbrn]{Myeongsik Shin}
+\author[cbrn]{Ku Kang\corref{cor}}
+\ead{bisu9082@mnd.go.kr}
+\cortext[cor]{Corresponding author.}
+
+\affiliation[snu]{organization={Department of Chemical and Biological
+  Engineering, Seoul National University}, city={Seoul},
+  country={Republic of Korea}}
+\affiliation[kma]{organization={Department of Civil Engineering and
+  Environmental Sciences, Korea Military Academy}, city={Seoul},
+  postcode={01805}, country={Republic of Korea}}
+\affiliation[cbrn]{organization={CBRN Defense Research Institute},
+  city={Seoul}, country={Republic of Korea}}
+
+%% Co-author contact details and ORCIDs, entered in the submission system
+%% rather than here: elsarticle collects every \ead under the corresponding
+%% author footnote, so only the corresponding author carries one.
+%%   Jeongyun Kim   kimjy3022@snu.ac.kr   0009-0004-1377-8572
+%%   Doo-Hee Lee    dooheelee@korea.kr    0000-0002-5116-2064
+%%   Jin Yoo        tysonyj@snu.ac.kr     0000-0002-7738-8424
+%%   Myeongsik Shin fhwm0448@snu.ac.kr    0009-0005-1189-4366
+%%   Ku Kang        bisu9082@mnd.go.kr    0000-0001-8739-218X
+
+\input{sec_abstract}
+
+\begin{keyword}
+early warning \sep warning interval \sep evaluation protocol \sep
+alarm rate \sep prognostic metrics \sep censoring
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sec_intro}
+\input{sec_methods}
+\input{fig1_corpus}
+
+\input{sec_results}
+\input{fig2_estimator}
+\input{fig3_factorial}
+\input{fig4_threshold}
+\input{fig5_simulation}
+\input{tab_benchmarks}
+\input{tab_factorial}
+
+\input{sec_discussion}
+\input{sec_disc_tolerance}
+\input{sec_convention}
+\input{sec_limitations}
+\input{sec_conclusions}
+
+\input{sec_backmatter}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{myref_ress}
+
+\end{document}

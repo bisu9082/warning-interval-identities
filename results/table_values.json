@@ -1,0 +1,19 @@
+{
+  "table1": {
+    "fire": 0.4625,
+    "cmapss": 1.0,
+    "physionet": 0.088,
+    "physio_max_h_past_onset": 4,
+    "physio_mode_share": 0.631,
+    "nonsepsis_max_stay_h": 336,
+    "late_penalty_bound": -2.0
+  },
+  "table2": {
+    "span_omega": 341.1,
+    "span_H": 780.1,
+    "channel_omega": 119.0,
+    "channel_H": 257.3,
+    "favour_omega": 5,
+    "favour_H": 9
+  }
+}

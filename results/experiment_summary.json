@@ -1,0 +1,110 @@
+{
+  "dataset": {
+    "closed_set_n": 160,
+    "ood_wildland_n": 20,
+    "class_counts": {
+      "Wood": 40,
+      "Polymer": 40,
+      "Textile": 40,
+      "Composite": 40
+    },
+    "channels": [
+      "HRR",
+      "CO2",
+      "CO",
+      "Smoke"
+    ],
+    "grid_norm_L": 301,
+    "duration_s": {
+      "min": 308.0,
+      "median": 2168.5,
+      "max": 15567.0
+    },
+    "n_features_R0": 7,
+    "n_features_R1": 35,
+    "note": "30 corrupted AccessDenied-XML files auto-rejected; series duration-normalized (full fire)"
+  },
+  "config": {
+    "seeds": 5,
+    "rocket_k": 200,
+    "bootstrap": 1000
+  },
+  "H1_classification": {
+    "R0_static": {
+      "f1_mean": 0.6435114432510028,
+      "f1_std": 0.07565908275913319,
+      "ci95": [
+        0.6098904954632328,
+        0.6766547317631433
+      ],
+      "n": 20
+    },
+    "R1_temporal": {
+      "f1_mean": 0.7097114157977499,
+      "f1_std": 0.05163956273639374,
+      "ci95": [
+        0.6868326349294485,
+        0.7320715422747299
+      ],
+      "n": 20
+    },
+    "R2_rocket": {
+      "f1_mean": 0.40862616772495286,
+      "f1_std": 0.08578125268993525,
+      "ci95": [
+        0.3692358043037734,
+        0.4462630129668411
+      ],
+      "n": 20
+    },
+    "comparisons": {
+      "R0_vs_R1": {
+        "test": "paired t-test",
+        "p": 0.0005528898661690875,
+        "cohens_d": 0.996160391653973
+      },
+      "R0_vs_R2": {
+        "test": "paired t-test",
+        "p": 9.365730844786427e-08,
+        "cohens_d": -2.830633015379303
+      }
+    }
+  },
+  "H2_lead_time": {
+    "lead_static_mean": 74.99929166666666,
+    "lead_dynamic_mean": 365.48479166666664,
+    "delta_mean_s": 290.48550000000006,
+    "delta_ci95": [
+      114.42992760416666,
+      495.723169270833
+    ],
+    "test": "Wilcoxon",
+    "p": 0.0067110506865227315,
+    "cohens_d": 0.2713605560780212,
+    "n": 160
+  },
+  "H3_ood": {
+    "static_R0": {
+      "Wood": 0.6577083333333333,
+      "Polymer": 0.7012499999999999,
+      "Textile": 0.4705208333333333,
+      "Composite": 0.6784375,
+      "wildland": 0.5025,
+      "LOCO_mean": 0.6269791666666666
+    },
+    "dynamic_recon": {
+      "Wood": 0.50875,
+      "Polymer": 0.793125,
+      "Textile": 0.47125,
+      "Composite": 0.5194791666666667,
+      "wildland": 0.50875,
+      "LOCO_mean": 0.5731510416666666
+    }
+  },
+  "sanity": {
+    "dummy_f1_~0.25": true,
+    "baseline_plausible": true,
+    "n_classes_balanced": true,
+    "ood_above_chance": true
+  }
+}

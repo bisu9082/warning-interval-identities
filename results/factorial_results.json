@@ -1,0 +1,355 @@
+{
+  "cells": [
+    {
+      "key": "L_fT_rel",
+      "resamp": "normL(legacy resample)",
+      "feat": "fracT(t/T)",
+      "grid": "relative grid",
+      "E1_unclipped": {
+        "dyn": 290.8,
+        "sta": 172.8,
+        "delta": 118.1,
+        "p": 0.9718,
+        "ci": [
+          -29.6,
+          299.8
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 376.2,
+        "sta": 400.3,
+        "delta": -24.1,
+        "p": 0.6686,
+        "ci": [
+          -91.5,
+          43.6
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 943.5,
+        "sta": 982.7,
+        "delta": -39.2,
+        "win_dyn": 0.399,
+        "win_sta": 0.408
+      },
+      "E4_cond_median": {
+        "dyn": 850.6,
+        "sta": 887.6,
+        "delta": -36.9,
+        "win_dyn": 0.399,
+        "win_sta": 0.408
+      }
+    },
+    {
+      "key": "L_fT_fix",
+      "resamp": "normL(legacy resample)",
+      "feat": "fracT(t/T)",
+      "grid": "fixed 60 s",
+      "E1_unclipped": {
+        "dyn": 287.2,
+        "sta": 186.3,
+        "delta": 100.9,
+        "p": 0.9156,
+        "ci": [
+          -49.8,
+          281.5
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 376.4,
+        "sta": 409.6,
+        "delta": -33.2,
+        "p": 0.5577,
+        "ci": [
+          -105.1,
+          39.4
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 955.5,
+        "sta": 1039.8,
+        "delta": -84.4,
+        "win_dyn": 0.394,
+        "win_sta": 0.394
+      },
+      "E4_cond_median": {
+        "dyn": 854.4,
+        "sta": 938.7,
+        "delta": -84.3,
+        "win_dyn": 0.394,
+        "win_sta": 0.394
+      }
+    },
+    {
+      "key": "L_sc_rel",
+      "resamp": "normL(legacy resample)",
+      "feat": "sec(elapsed)",
+      "grid": "relative grid",
+      "E1_unclipped": {
+        "dyn": 285.0,
+        "sta": 285.3,
+        "delta": -0.3,
+        "p": 0.6679,
+        "ci": [
+          -126.2,
+          129.9
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 363.6,
+        "sta": 476.5,
+        "delta": -112.9,
+        "p": 0.0425,
+        "ci": [
+          -207.2,
+          -24.5
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 956.2,
+        "sta": 1054.8,
+        "delta": -98.5,
+        "win_dyn": 0.38,
+        "win_sta": 0.452
+      },
+      "E4_cond_median": {
+        "dyn": 886.9,
+        "sta": 860.5,
+        "delta": 26.5,
+        "win_dyn": 0.38,
+        "win_sta": 0.452
+      }
+    },
+    {
+      "key": "L_sc_fix",
+      "resamp": "normL(legacy resample)",
+      "feat": "sec(elapsed)",
+      "grid": "fixed 60 s",
+      "E1_unclipped": {
+        "dyn": 296.1,
+        "sta": 341.8,
+        "delta": -45.7,
+        "p": 0.4361,
+        "ci": [
+          -179.8,
+          87.1
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 363.2,
+        "sta": 505.6,
+        "delta": -142.4,
+        "p": 0.0149,
+        "ci": [
+          -245.4,
+          -41.0
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 927.5,
+        "sta": 1078.8,
+        "delta": -151.3,
+        "win_dyn": 0.391,
+        "win_sta": 0.469
+      },
+      "E4_cond_median": {
+        "dyn": 845.1,
+        "sta": 895.3,
+        "delta": -50.2,
+        "win_dyn": 0.391,
+        "win_sta": 0.469
+      }
+    },
+    {
+      "key": "A_fT_rel",
+      "resamp": "absT(leak-free)",
+      "feat": "fracT(t/T)",
+      "grid": "relative grid",
+      "E1_unclipped": {
+        "dyn": 271.1,
+        "sta": 189.1,
+        "delta": 82.0,
+        "p": 0.7003,
+        "ci": [
+          -68.3,
+          271.0
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 330.2,
+        "sta": 404.7,
+        "delta": -74.5,
+        "p": 0.0733,
+        "ci": [
+          -157.0,
+          7.3
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 900.3,
+        "sta": 1011.4,
+        "delta": -111.1,
+        "win_dyn": 0.366,
+        "win_sta": 0.4
+      },
+      "E4_cond_median": {
+        "dyn": 773.5,
+        "sta": 925.8,
+        "delta": -152.3,
+        "win_dyn": 0.366,
+        "win_sta": 0.4
+      }
+    },
+    {
+      "key": "A_fT_fix",
+      "resamp": "absT(leak-free)",
+      "feat": "fracT(t/T)",
+      "grid": "fixed 60 s",
+      "E1_unclipped": {
+        "dyn": 268.2,
+        "sta": 197.2,
+        "delta": 71.1,
+        "p": 0.7064,
+        "ci": [
+          -82.9,
+          253.5
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 325.8,
+        "sta": 412.8,
+        "delta": -87.0,
+        "p": 0.069,
+        "ci": [
+          -170.7,
+          -3.9
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 893.8,
+        "sta": 1051.2,
+        "delta": -157.4,
+        "win_dyn": 0.364,
+        "win_sta": 0.392
+      },
+      "E4_cond_median": {
+        "dyn": 740.0,
+        "sta": 963.0,
+        "delta": -223.0,
+        "win_dyn": 0.364,
+        "win_sta": 0.392
+      }
+    },
+    {
+      "key": "A_sc_rel",
+      "resamp": "absT(leak-free)",
+      "feat": "sec(elapsed)",
+      "grid": "relative grid",
+      "E1_unclipped": {
+        "dyn": 243.9,
+        "sta": 315.6,
+        "delta": -71.7,
+        "p": 0.2805,
+        "ci": [
+          -196.0,
+          47.5
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 331.0,
+        "sta": 474.5,
+        "delta": -143.5,
+        "p": 0.0148,
+        "ci": [
+          -238.0,
+          -58.8
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 897.1,
+        "sta": 1066.1,
+        "delta": -168.9,
+        "win_dyn": 0.369,
+        "win_sta": 0.445
+      },
+      "E4_cond_median": {
+        "dyn": 799.6,
+        "sta": 903.6,
+        "delta": -104.0,
+        "win_dyn": 0.369,
+        "win_sta": 0.445
+      }
+    },
+    {
+      "key": "A_sc_fix",
+      "resamp": "absT(leak-free)",
+      "feat": "sec(elapsed)",
+      "grid": "fixed 60 s",
+      "E1_unclipped": {
+        "dyn": 261.1,
+        "sta": 338.6,
+        "delta": -77.5,
+        "p": 0.4419,
+        "ci": [
+          -206.1,
+          46.8
+        ]
+      },
+      "E2_clipped": {
+        "dyn": 332.0,
+        "sta": 489.9,
+        "delta": -157.9,
+        "p": 0.021,
+        "ci": [
+          -260.3,
+          -68.2
+        ]
+      },
+      "E3_cond_mean": {
+        "dyn": 879.6,
+        "sta": 1079.1,
+        "delta": -199.5,
+        "win_dyn": 0.377,
+        "win_sta": 0.454
+      },
+      "E4_cond_median": {
+        "dyn": 772.9,
+        "sta": 886.0,
+        "delta": -113.1,
+        "win_dyn": 0.377,
+        "win_sta": 0.454
+      }
+    }
+  ],
+  "main_effects_on_delta": {
+    "E1_unclipped": {
+      "resample": 42.3,
+      "feature": 141.8,
+      "grid": 19.8,
+      "range": 195.6,
+      "mean_delta": 22.1
+    },
+    "E2_clipped": {
+      "resample": 37.6,
+      "feature": 84.5,
+      "grid": 16.4,
+      "range": 133.8,
+      "mean_delta": -96.9
+    },
+    "E3_cond_mean": {
+      "resample": 65.9,
+      "feature": 56.5,
+      "grid": 43.7,
+      "range": 160.3,
+      "mean_delta": -126.3
+    },
+    "E4_cond_median": {
+      "resample": 111.9,
+      "feature": -63.9,
+      "grid": 51.0,
+      "range": 249.5,
+      "mean_delta": -92.2
+    }
+  },
+  "estimator_effect_E1_minus_E2": 119.0
+}

@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\caption{Three benchmarks adjacent to the problem, characterised by the two
+properties that determine whether either channel can appear in them. A unit
+without a reference produces a substituted reference only if the benchmark
+enters it into the same average; a benchmark avoids that either by having a
+reach ratio of one or by scoring such units on a separate branch. Post-event
+observation determines whether the overshoot of a late alarm is recorded at all.}
+\label{tab:benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Benchmark & Unit & Reach ratio $w_H$ & Post-event observation & Units without a reference \\
+\midrule
+NIST FCD & fire test & 0.4625 (74/160) & to the end of the record & given the record end \\
+(this corpus) & & & & as a substituted reference \\[3pt]
+C-MAPSS & engine & 1.0000 (709/709) & none: the record ends & none exist \\
+(train) & & & at the event & \\[3pt]
+PhysioNet/CinC & ICU stay & 0.0880 (1790/20335) & at most 4~h past onset, & scored on a separate \\
+2019 (set A) & & (1.0 within the & 0.631 of affected units & false-alarm branch \\
+ & & affected cohort) & at that maximum & \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2pt}
+\footnotesize
+Unaffected stays in the clinical benchmark run to 336~h. Its official
+scoring function bounds the penalty for a late prediction at a constant
+(-2.0), independent of the time that remained.
+\end{table}

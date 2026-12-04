@@ -1,0 +1,147 @@
+\section{Introduction}
+\label{sec:intro}
+
+An early-warning system is judged by how much time it buys. For a maintenance
+planner, an incident commander or a standards committee, the quantity that
+carries the argument is an interval: how long before the monitored unit reaches
+an unacceptable condition does the system raise a usable alarm. Learned models
+are now routinely proposed in this role, and the interval they are said to
+deliver is the number on which the engineering case rests.
+
+Prognostics has measured that interval carefully for two decades. Prognostic
+horizon, $\alpha$-$\lambda$ accuracy and relative accuracy were defined to score
+exactly this capability and to separate it from ordinary regression error
+\cite{saxena2008metrics,saxena2009tailored,saxena2010offline}, the set has been
+consolidated as a reference treatment \cite{goebel2016metrics}, and methods on
+the standard turbofan degradation collection have been benchmarked with it by
+the authors who proposed it \cite{ramasso2014cmapss}. The treatment of
+uncertainty in those estimates has itself been reviewed
+\cite{ress2026uqreview} and remains an active subject, with work on calibrating
+predictive distributions \cite{ress2026uqcalib}, on combining several of them
+\cite{ress2024uqfusion}, and on keeping them robust when sensor data are
+missing or faulty \cite{ress2025uqmissing}. Scoring that penalises a
+late prediction more heavily than an early one of equal magnitude is likewise
+standard rather than novel, and the design of such penalties continues to be
+refined \cite{ress2025penalty}. Nothing in this paper should be read as a claim
+that the field has overlooked late alarms. It has not, and the metrics it built
+for them are well suited to the purpose they were built for.
+
+That purpose carries one presupposition, and it is the presupposition rather
+than the metrics that this paper is about. Both families, the relative tolerance
+bands and the asymmetric absolute penalties, require a reference value: the true
+remaining time, known for every unit at every instant at which the model is
+scored. A degradation test supplies it, because every unit is run until it
+fails. A hazard threshold does not. When the quantity of interest is the time
+remaining until a physical condition becomes unacceptable, units in which that
+condition is never reached have no reference value at all, and a summary over
+the population is computed on a sample in which such units are censored rather
+than merely difficult. In the corpus analysed below this is the majority case:
+74 of the 160 events reach the tenability threshold, so for the remaining 86
+there is no time against which earliness could be scored.
+Section~\ref{sec:tolerance} sets out why the established remedies are
+unavailable in this regime; here it is enough to note that the reference is
+missing where it is most needed.
+
+What remains available is an interval measured in absolute time against a
+threshold whose crossing time differs in every unit. That reference is per unit
+because the hazard is. Available safe egress time is computed for the individual
+event \cite{cooper1983aset,cooper1985asetprogram}, the tenability limit is a
+dose accumulated in that event \cite{iso13571,purser2016sfpehazards}, and the
+threshold is a stated engineering choice rather than a constant
+\cite{wegrzynski2026tenability}. What an evacuation plan, a dispatch decision or
+a maintenance window consumes is seconds or hours, not a fraction of a lifetime,
+so the interval is reported in absolute units while inheriting a reference that
+moves from unit to unit. This paper concerns the summary statistic built on top
+of that combination.
+
+The difficulty arrives with late alarms. A system that alarms after the
+threshold has been crossed has delivered a negative interval, and a summary over
+a population must decide what to do with it. Carried into a mean as a negative
+number, the late alarm contributes a penalty whose size is set by how long that
+particular unit happened to run. Clipped at zero, it contributes nothing beyond
+a lost warning. Excluded by conditioning on alarms that preceded the threshold,
+it leaves a mean taken over a subpopulation whose size depends on the method
+being scored. These are not formatting variants. We show below that the
+difference between the first two is given exactly by the product of the
+late-alarm rate and the mean overshoot of late alarms, a quantity with units of
+time bounded only by unit duration, and that the identity closes on a real
+corpus to a residual of $-5.7 \times 10^{-14}$~s.
+
+Whether this matters in a given population is decidable in advance. The
+distortion requires two conditions together: a heavy-tailed distribution of the
+per-unit time scale, and failures that concentrate on long-lived units, so that
+the late-alarm rate and the mean overshoot grow in the same direction. Either
+alone is insufficient. Both are measurable from a corpus before any model is
+trained, which makes the question an entry check rather than a post hoc
+diagnosis.
+
+An interval reported without the rate that produced it also cannot be priced,
+and this journal has established why it must be. Alarm fatigue induced by fault
+detection systems has been quantified and treated as a cost to be mitigated
+\cite{ress2025alarmfatigue}, and alarms that fire when little actual remaining
+useful life is left have been addressed as a design problem in their own right
+\cite{ress2025smallrul}. In fire detection the false alarm ratio of installed
+systems has been meta-analysed \cite{festag2016falsealarm} and susceptibility to
+nuisance sources is measured under realistic conditions \cite{wu2026falsealarm}.
+The analysis below adds a specific reason the pair is not optional: conditioning
+on successful alarms is the one estimator that removes the unbounded term, and
+it is also the one that rewards a method for alarming rarely, so the rate ceases
+to be supplementary information and becomes part of the estimate.
+
+Evaluating an evaluation procedure is an established genre here. Uncertainty
+quantification for deep learning prognostics has been benchmarked as an object
+in its own right \cite{ress2024uqbenchmark}, and the reliability of a learned
+model has been assessed with rules external to the model
+\cite{ress2026mlreliability}. The machine learning literature has arrived at the
+same concern independently, documenting how preparation and splitting choices
+inflate reported performance \cite{kapoor2023leakage,stock2023ecology},
+responding with checklists that make those choices visible
+\cite{collins2015tripod,cohen2024tripodai}, and showing how far a reported
+advantage can fall under independent evaluation \cite{wong2021external}. A
+related mechanism is documented in early classification, where normalising a
+series by statistics from its full length passes future information to earlier
+decisions; that literature reports the consequence for measured performance as
+limited, and its benchmarks express earliness as a fraction of series length
+\cite{xing2011early,renault2024ectsbenchmark}. A bounded axis forgives an error
+that an unbounded one does not, which is why that assessment does not transfer.
+
+One observation limits where the question can currently be asked at all.
+Exhibiting the effect empirically requires observation to continue past the
+event, since the overshoot of a late alarm is otherwise not recorded. We measure
+this precondition on two widely used public benchmarks adjacent to the problem
+and find it unmet in both. In the standard turbofan degradation collection the
+training records end at failure, so post-event headroom is identically zero. In
+a widely used clinical early-warning benchmark, records for affected units
+extend at most four hours past onset, and four hours for 63.1\% of them, while
+unaffected stays run to 336~hours; its official scoring function further bounds
+the late penalty at a constant independent of the time that remained. We report
+these as scoping measurements, not as criticism. Both are defensible choices for
+the purposes those benchmarks serve, and nothing here shows that either has
+produced a wrong published conclusion. What follows from them concerns only
+where evidence about this estimator can be obtained.
+
+We therefore use a corpus that does satisfy the precondition. The NIST Fire
+Calorimetry Database \cite{nistfcd} records 160 instrumented events of
+heterogeneous length, from 308 to 15{,}567~s with a standard deviation of the
+log duration of 0.78, instrumented past the point at which the tenability
+threshold is crossed. Earlier work of ours classified combustion fingerprints on
+this corpus with out-of-distribution alerting \cite{kang2026openset}; here the
+corpus serves as a population in which alarm timing can be observed on both
+sides of the threshold. We pair it with a generator whose true answer is fixed by
+construction, which a single corpus cannot supply.
+
+The contribution is as follows. We derive an exact identity attributing the
+difference between the unclipped and clipped summaries of a warning interval to
+the late-alarm rate and the mean overshoot of late alarms, and verify it on the
+corpus. We show that three preprocessing and scheduling choices together with
+the choice of summary statistic move the reported difference between two
+candidate methods across a range exceeding the difference attributable to the
+methods, and that the summary statistic is the channel that survives when the
+other three are removed. We show in simulation, with no true difference between
+two detectors, that the unclipped mean reports up to 181~s of advantage, that
+its error runs in both directions so that no constant correction exists, and
+that the distortion requires heavy tails and length-biased failure together. We
+set out why a relative tolerance band, the established remedy in prognostics, is
+unavailable under censoring of this kind. We close with a reporting convention
+whose items a reviewer can check from a methods section, and a criterion
+computable before any model is trained.

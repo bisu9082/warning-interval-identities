@@ -1,0 +1,637 @@
+{
+  "files": 105,
+  "total_bytes": 11937193,
+  "total_mb": 11.4,
+  "entries": [
+    {
+      "path": "analysis/analyze.py",
+      "bytes": 3821,
+      "sha256_16": "7afbd39e1804a655",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/cumfeat.py",
+      "bytes": 2645,
+      "sha256_16": "1314407d24a13b71",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/cumfeat2.py",
+      "bytes": 2716,
+      "sha256_16": "2c40aff02ed2b89d",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/decomp_2x2.py",
+      "bytes": 5217,
+      "sha256_16": "2881578712a60855",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/legacy_probe.py",
+      "bytes": 2815,
+      "sha256_16": "bd845dad859be62c",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/montecarlo.py",
+      "bytes": 3805,
+      "sha256_16": "fb89e2f70ac85f0c",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/montecarlo2.py",
+      "bytes": 3514,
+      "sha256_16": "0fd059928af86f52",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/prep_abs.py",
+      "bytes": 3712,
+      "sha256_16": "1b637cf1ffc58acd",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/run2x2.py",
+      "bytes": 3319,
+      "sha256_16": "6db08c3c4dfb0c12",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/run_cells.py",
+      "bytes": 3666,
+      "sha256_16": "b78dee4604db9ca3",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/run_tcall.py",
+      "bytes": 2782,
+      "sha256_16": "cd313e97f44e4005",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/seed_sweep.py",
+      "bytes": 2773,
+      "sha256_16": "68dd2c3e9fd9bcd6",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/wholerecord23.py",
+      "bytes": 3886,
+      "sha256_16": "40f64775c42b4fa5",
+      "note": "factorial and composite pipelines, fire corpus"
+    },
+    {
+      "path": "analysis/scc_diagnostic.py",
+      "bytes": 4090,
+      "sha256_16": "49dc53d8684541c5",
+      "note": "domain-agnostic D1/D2 diagnostic"
+    },
+    {
+      "path": "analysis/run_fire_reference.py",
+      "bytes": 2402,
+      "sha256_16": "730e0d788f269e5b",
+      "note": "fire D1/D2 reference values"
+    },
+    {
+      "path": "analysis/fire_scale_revisit.py",
+      "bytes": 1632,
+      "sha256_16": "c9d1f91e216aff3d",
+      "note": "time-scale variants on the fire corpus"
+    },
+    {
+      "path": "analysis/run_cmapss_d1.py",
+      "bytes": 1881,
+      "sha256_16": "e00fedbeec1e98be",
+      "note": "C-MAPSS D1"
+    },
+    {
+      "path": "analysis/check_cmapss_alt.py",
+      "bytes": 1199,
+      "sha256_16": "e6abc41cac409ae1",
+      "note": "C-MAPSS alternative time scales"
+    },
+    {
+      "path": "analysis/run_physionet_d0d1.py",
+      "bytes": 2854,
+      "sha256_16": "1066a74d215fd2f5",
+      "note": "PhysioNet D0/D1"
+    },
+    {
+      "path": "analysis/h_restricted.py",
+      "bytes": 7886,
+      "sha256_16": "dd68bc3dc5452ca4",
+      "note": "H-restricted re-aggregation, with reproduction gate"
+    },
+    {
+      "path": "analysis/h_bundle.py",
+      "bytes": 12465,
+      "sha256_16": "24e74f7526cb1d2d",
+      "note": "size-matched control, four-way categories, reach ratios"
+    },
+    {
+      "path": "analysis/fed_threshold_sweep.py",
+      "bytes": 9208,
+      "sha256_16": "2d74ba7f5f947f37",
+      "note": "tenability threshold sweep, with reproduction gate"
+    },
+    {
+      "path": "analysis/physionet_reporting_audit.py",
+      "bytes": 10871,
+      "sha256_16": "fd0382ae03c5e226",
+      "note": "earliness-reporting audit, clinical"
+    },
+    {
+      "path": "analysis/fire_reporting_audit.py",
+      "bytes": 12980,
+      "sha256_16": "a9a8e4eb7f4d8100",
+      "note": "earliness-reporting audit, fire"
+    },
+    {
+      "path": "analysis/build_repo.py",
+      "bytes": 5719,
+      "sha256_16": "7a7ea2e76ca3610d",
+      "note": "this assembler"
+    },
+    {
+      "path": "figures/ressstyle.py",
+      "bytes": 3061,
+      "sha256_16": "c98a1e65500bc515",
+      "note": "shared style and palette"
+    },
+    {
+      "path": "figures/make_fig1_corpus.py",
+      "bytes": 6843,
+      "sha256_16": "0a13d9bc689880ca",
+      "note": "figure generator"
+    },
+    {
+      "path": "figures/make_fig2_estimator.py",
+      "bytes": 7998,
+      "sha256_16": "d862bf5ff5897f8b",
+      "note": "figure generator"
+    },
+    {
+      "path": "figures/make_fig3_factorial.py",
+      "bytes": 8556,
+      "sha256_16": "67451e21a974ba58",
+      "note": "figure generator"
+    },
+    {
+      "path": "figures/make_fig4_threshold.py",
+      "bytes": 6702,
+      "sha256_16": "e4131333ee3c650d",
+      "note": "figure generator"
+    },
+    {
+      "path": "figures/make_fig5_simulation.py",
+      "bytes": 6226,
+      "sha256_16": "e94ada9b352e30fa",
+      "note": "figure generator"
+    },
+    {
+      "path": "figures/Fig1_corpus.pdf",
+      "bytes": 56990,
+      "sha256_16": "bc854336a5b8478a",
+      "note": "figure, vector"
+    },
+    {
+      "path": "figures/Fig2_estimator.pdf",
+      "bytes": 31175,
+      "sha256_16": "7ef82a5bcb312f6a",
+      "note": "figure, vector"
+    },
+    {
+      "path": "figures/Fig3_factorial.pdf",
+      "bytes": 60286,
+      "sha256_16": "af512ef2fd39f512",
+      "note": "figure, vector"
+    },
+    {
+      "path": "figures/Fig4_threshold.pdf",
+      "bytes": 29148,
+      "sha256_16": "ae58477eabe5f1d0",
+      "note": "figure, vector"
+    },
+    {
+      "path": "figures/Fig5_simulation.pdf",
+      "bytes": 54985,
+      "sha256_16": "888bb51c250f9974",
+      "note": "figure, vector"
+    },
+    {
+      "path": "results/fig1_values.json",
+      "bytes": 1019,
+      "sha256_16": "41111059c0bc7bca",
+      "note": "values quoted in the figure and its caption"
+    },
+    {
+      "path": "results/fig2_values.json",
+      "bytes": 1067,
+      "sha256_16": "8892ec527ebe1c45",
+      "note": "values quoted in the figure and its caption"
+    },
+    {
+      "path": "results/fig3_values.json",
+      "bytes": 2500,
+      "sha256_16": "9935f2bf56584cb2",
+      "note": "values quoted in the figure and its caption"
+    },
+    {
+      "path": "results/fig4_values.json",
+      "bytes": 1510,
+      "sha256_16": "fad3c60dc757602a",
+      "note": "values quoted in the figure and its caption"
+    },
+    {
+      "path": "results/fig5_values.json",
+      "bytes": 2980,
+      "sha256_16": "ddaa417cbe61cb1c",
+      "note": "values quoted in the figure and its caption"
+    },
+    {
+      "path": "tables/make_tables.py",
+      "bytes": 6789,
+      "sha256_16": "1a0caea37ed42691",
+      "note": "table generator"
+    },
+    {
+      "path": "results/table_values.json",
+      "bytes": 372,
+      "sha256_16": "e9163e54de4ec624",
+      "note": "values quoted in the tables"
+    },
+    {
+      "path": "results/cmapss_alt_scales.json",
+      "bytes": 3040,
+      "sha256_16": "77d6d6a12a381d62",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/cmapss_d1.json",
+      "bytes": 2116,
+      "sha256_16": "bf5f0045095ccdcd",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/fed_threshold_sweep.json",
+      "bytes": 3250,
+      "sha256_16": "b86c095be367f69b",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/fire_reference.json",
+      "bytes": 3820,
+      "sha256_16": "0e7156033f522e6f",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/fire_reporting_audit.json",
+      "bytes": 10920,
+      "sha256_16": "cf8a8313ce7eb89b",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/fire_scale_revisit.json",
+      "bytes": 1590,
+      "sha256_16": "ed9f6d7831e6a022",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/h_bundle.json",
+      "bytes": 13840,
+      "sha256_16": "795192b0d494072b",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/h_restricted.json",
+      "bytes": 17960,
+      "sha256_16": "bf1bb3a954e526d4",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/h_restricted_control.json",
+      "bytes": 834,
+      "sha256_16": "56190113bd1236bd",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/physionet_d0d1.json",
+      "bytes": 2236,
+      "sha256_16": "27033fdf5945520c",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/physionet_reporting_audit.json",
+      "bytes": 9652,
+      "sha256_16": "a3c04ded24308acd",
+      "note": "deposited result"
+    },
+    {
+      "path": "results/SUMMARY.json",
+      "bytes": 3037,
+      "sha256_16": "f826edb599e6aeec",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/alert_outcomes.json",
+      "bytes": 671,
+      "sha256_16": "c836791069c0f76e",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/cells.json",
+      "bytes": 353,
+      "sha256_16": "2c9e5dd595038002",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/estimator_finding.json",
+      "bytes": 339,
+      "sha256_16": "65737d6a2524187f",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/factorial_results.json",
+      "bytes": 7083,
+      "sha256_16": "eff7516b137a5302",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/identity_check.json",
+      "bytes": 782,
+      "sha256_16": "b0e185d935c618f5",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/leadtime_usage_evidence.json",
+      "bytes": 3443,
+      "sha256_16": "b0186381da319dae",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/montecarlo.json",
+      "bytes": 2487,
+      "sha256_16": "fbca60f5fd645789",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/montecarlo2.json",
+      "bytes": 7995,
+      "sha256_16": "f56a7a217a35e010",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/montecarlo_oracle.json",
+      "bytes": 1251,
+      "sha256_16": "d6139c83023cb572",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/seed_sweep.json",
+      "bytes": 1243,
+      "sha256_16": "19c44d7b826975bf",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/wholerecord23.json",
+      "bytes": 2131,
+      "sha256_16": "371c02c8b37515a2",
+      "note": "deposited result, fire pipelines"
+    },
+    {
+      "path": "results/experiment_summary.json",
+      "bytes": 2452,
+      "sha256_16": "77c36c24bcebaf41",
+      "note": "composite pipeline summary"
+    },
+    {
+      "path": "arrays/abs_arrays.npz",
+      "bytes": 9579634,
+      "sha256_16": "dd5d4bbaf5caac1a",
+      "note": "resampled channels, durations, reference times, reach flags"
+    },
+    {
+      "path": "arrays/legacy_probe.npz",
+      "bytes": 3846,
+      "sha256_16": "e319d25d557e7de4",
+      "note": "per-event signed intervals, composite configuration, seed 0"
+    },
+    {
+      "path": "arrays/tc_A_fT_fix.npz",
+      "bytes": 18092,
+      "sha256_16": "6bcb6f9b63663b45",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/tc_A_fT_rel.npz",
+      "bytes": 18092,
+      "sha256_16": "bc86b711d8eb8b07",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/tc_A_sc_fix.npz",
+      "bytes": 18092,
+      "sha256_16": "a17e99b83b138350",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/tc_A_sc_rel.npz",
+      "bytes": 18092,
+      "sha256_16": "fada1c9af89c0484",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/tc_L_fT_fix.npz",
+      "bytes": 18092,
+      "sha256_16": "9bab7542d599a2c4",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/tc_L_fT_rel.npz",
+      "bytes": 18092,
+      "sha256_16": "71845be1a05e2e1f",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/tc_L_sc_fix.npz",
+      "bytes": 18092,
+      "sha256_16": "783002e5c0388445",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/tc_L_sc_rel.npz",
+      "bytes": 18092,
+      "sha256_16": "f277e38fec26fdb4",
+      "note": "alert times per seed per event, one factorial cell"
+    },
+    {
+      "path": "arrays/X.npy",
+      "bytes": 1541248,
+      "sha256_16": "3aff640ff42c45b9",
+      "note": "composite pipeline input"
+    },
+    {
+      "path": "arrays/y.npy",
+      "bytes": 1408,
+      "sha256_16": "21e063d5f6592451",
+      "note": "composite pipeline input"
+    },
+    {
+      "path": "arrays/dur.npy",
+      "bytes": 1408,
+      "sha256_16": "dfede7319a8b6c72",
+      "note": "composite pipeline input"
+    },
+    {
+      "path": "dictionary/QUANTITY_DICTIONARY.md",
+      "bytes": 18233,
+      "sha256_16": "18d2870b3708ac7f",
+      "note": "definition, denominator set, seed and pipeline convention for every value"
+    },
+    {
+      "path": "dictionary/check_dictionary.py",
+      "bytes": 6478,
+      "sha256_16": "96f6f5c95a135b5f",
+      "note": "re-reads every dictionary value from its source and fails on disagreement"
+    },
+    {
+      "path": "docs/ref_verification_log_ress.md",
+      "bytes": 8047,
+      "sha256_16": "b6819bc58abb5bce",
+      "note": "reference verification record"
+    },
+    {
+      "path": "docs/RESS_SCOPE_PANEL.md",
+      "bytes": 8979,
+      "sha256_16": "5d2f828b0a7cdb9e",
+      "note": "scope decisions and their basis"
+    },
+    {
+      "path": "docs/TARGET_DECISION.md",
+      "bytes": 4061,
+      "sha256_16": "e56daf5d79b54181",
+      "note": "venue decision record"
+    },
+    {
+      "path": "manuscript/fig1_corpus.tex",
+      "bytes": 1703,
+      "sha256_16": "236f04fd84400499",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/fig2_estimator.tex",
+      "bytes": 1755,
+      "sha256_16": "af9b6c570a3f5562",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/fig3_factorial.tex",
+      "bytes": 2107,
+      "sha256_16": "a5f091bcaa83c443",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/fig4_threshold.tex",
+      "bytes": 2037,
+      "sha256_16": "64306c919025e313",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/fig5_simulation.tex",
+      "bytes": 2173,
+      "sha256_16": "9c43e265dc7b1ddf",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/highlights.tex",
+      "bytes": 426,
+      "sha256_16": "37161ece786dd441",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/main.tex",
+      "bytes": 3009,
+      "sha256_16": "393cda611937b250",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_abstract.tex",
+      "bytes": 1642,
+      "sha256_16": "4d2ea8ccdbd36c06",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_backmatter.tex",
+      "bytes": 2364,
+      "sha256_16": "211f190954e4b00f",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_conclusions.tex",
+      "bytes": 2486,
+      "sha256_16": "489ff72959f01de4",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_convention.tex",
+      "bytes": 7423,
+      "sha256_16": "0e32efa56c46c714",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_disc_tolerance.tex",
+      "bytes": 5102,
+      "sha256_16": "e202882fec7244ea",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_discussion.tex",
+      "bytes": 9282,
+      "sha256_16": "6e4823de27f12ae1",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_intro.tex",
+      "bytes": 10041,
+      "sha256_16": "02bc76bce21b3d72",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_limitations.tex",
+      "bytes": 7020,
+      "sha256_16": "651a9d2a809948a9",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_methods.tex",
+      "bytes": 14803,
+      "sha256_16": "db1cedd3a41d407d",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/sec_results.tex",
+      "bytes": 11586,
+      "sha256_16": "bd1ac2cbbd58aab7",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/tab_benchmarks.tex",
+      "bytes": 1473,
+      "sha256_16": "f99186f5b60c8957",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/tab_factorial.tex",
+      "bytes": 2177,
+      "sha256_16": "6bb87a111b77d667",
+      "note": "manuscript source"
+    },
+    {
+      "path": "manuscript/myref_ress.bib",
+      "bytes": 21916,
+      "sha256_16": "1055ccc308104c07",
+      "note": "bibliography"
+    }
+  ]
+}

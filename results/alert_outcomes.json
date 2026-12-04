@@ -1,0 +1,38 @@
+{
+  "A_sc_fix": {
+    "temporal": {
+      "no_call": 0.57125,
+      "before_hazard": 0.3775,
+      "late": 0.05125
+    },
+    "static": {
+      "no_call": 0.4175,
+      "before_hazard": 0.45375,
+      "late": 0.12875
+    }
+  },
+  "A_sc_rel": {
+    "temporal": {
+      "no_call": 0.54875,
+      "before_hazard": 0.36875,
+      "late": 0.0825
+    },
+    "static": {
+      "no_call": 0.43,
+      "before_hazard": 0.445,
+      "late": 0.125
+    }
+  },
+  "L_fT_rel": {
+    "temporal": {
+      "no_call": 0.52875,
+      "before_hazard": 0.39875,
+      "late": 0.0725
+    },
+    "static": {
+      "no_call": 0.495,
+      "before_hazard": 0.4075,
+      "late": 0.0975
+    }
+  }
+}

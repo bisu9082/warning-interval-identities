@@ -1,0 +1,32 @@
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Fig4_threshold.pdf}
+\caption{The threshold channel and the exact decomposition. Alert times are
+reused unchanged across the sweep, since the persistence criterion does not use
+the reference; only $t_{\mathrm{haz}}$ and membership of $H$ are recomputed, on
+native sampling. At $\theta = 1$ the recomputation returns the reference times
+used elsewhere in the paper with a maximum absolute difference of zero and no
+change of membership, and the sweep is reported only because that check passes.
+The dashed vertical line in (a) and (b) marks the primary threshold.
+(a)~Reach ratio against the tenability threshold, with the number of events in
+$H$ printed above each point. Raising the threshold admits fewer events.
+(b)~The reported difference under $E_1$, over all 160 events and over $H$ alone.
+The two separate as the threshold rises, and the value over all events changes
+sign, from $+129.6$~s at $\theta = 0.2$ to $-51.3$~s at $\theta = 3.0$. Which
+representation is reported as faster is therefore a function of a threshold the
+analyst selects.
+(c)~The gap between the two curves of (b) against the reach ratio, labelled by
+threshold. The gap falls monotonically as the ratio rises, from 739.3~s at
+$w_H = 0.1375$ to 8.9~s at $w_H = 0.9250$, with $r = -0.93$ over the eight
+thresholds. This is what Equation~\eqref{eq:scope} predicts, and the prediction
+was made before the measurement. We make no claim about the dependence of the
+span on $\theta$, because $|H|$ falls from 148 to 22 across the sweep and the
+two effects are confounded.
+(d)~The decomposition of Equation~\eqref{eq:scope} at $\theta = 1$, per
+configuration, under $E_1$. The two contributions sum to the reported
+difference, marked by the diamond, with a residual of zero in every cell. The
+contribution from events without a reference is negative in all eight, so
+including those events moves every reported difference toward the static
+representation.}
+\label{fig:threshold}
+\end{figure}
