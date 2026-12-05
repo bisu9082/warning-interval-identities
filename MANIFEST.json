@@ -1,7 +1,7 @@
 {
-  "files": 105,
-  "total_bytes": 11937193,
-  "total_mb": 11.4,
+  "files": 110,
+  "total_bytes": 12170939,
+  "total_mb": 11.6,
   "entries": [
     {
       "path": "analysis/analyze.py",
@@ -149,8 +149,8 @@
     },
     {
       "path": "analysis/build_repo.py",
-      "bytes": 5719,
-      "sha256_16": "7a7ea2e76ca3610d",
+      "bytes": 6378,
+      "sha256_16": "f865eb533fddaf4f",
       "note": "this assembler"
     },
     {
@@ -551,8 +551,8 @@
     },
     {
       "path": "manuscript/main.tex",
-      "bytes": 3009,
-      "sha256_16": "393cda611937b250",
+      "bytes": 3199,
+      "sha256_16": "ecfee34963c67ec4",
       "note": "manuscript source"
     },
     {
@@ -563,8 +563,8 @@
     },
     {
       "path": "manuscript/sec_backmatter.tex",
-      "bytes": 2364,
-      "sha256_16": "211f190954e4b00f",
+      "bytes": 2677,
+      "sha256_16": "8e9c1e2c213b225b",
       "note": "manuscript source"
     },
     {
@@ -632,6 +632,36 @@
       "bytes": 21916,
       "sha256_16": "1055ccc308104c07",
       "note": "bibliography"
+    },
+    {
+      "path": "manuscript/figures/Fig1_corpus.pdf",
+      "bytes": 56990,
+      "sha256_16": "bc854336a5b8478a",
+      "note": "figure as referenced by the manuscript source"
+    },
+    {
+      "path": "manuscript/figures/Fig2_estimator.pdf",
+      "bytes": 31175,
+      "sha256_16": "7ef82a5bcb312f6a",
+      "note": "figure as referenced by the manuscript source"
+    },
+    {
+      "path": "manuscript/figures/Fig3_factorial.pdf",
+      "bytes": 60286,
+      "sha256_16": "af512ef2fd39f512",
+      "note": "figure as referenced by the manuscript source"
+    },
+    {
+      "path": "manuscript/figures/Fig4_threshold.pdf",
+      "bytes": 29148,
+      "sha256_16": "ae58477eabe5f1d0",
+      "note": "figure as referenced by the manuscript source"
+    },
+    {
+      "path": "manuscript/figures/Fig5_simulation.pdf",
+      "bytes": 54985,
+      "sha256_16": "888bb51c250f9974",
+      "note": "figure as referenced by the manuscript source"
     }
   ]
 }

@@ -22,10 +22,16 @@ SCC = Path(__file__).resolve().parent
 FN2 = SCC.parent / "firenose2"
 OUT = SCC / "upload" / "repo_scc"
 
-if OUT.exists():
-    shutil.rmtree(OUT)
-for d in ("analysis", "figures", "tables", "results", "arrays", "dictionary",
-          "docs", "manuscript"):
+SUBDIRS = ("analysis", "figures", "tables", "results", "arrays", "dictionary",
+           "docs", "manuscript")
+
+# Clear only the content directories. Once the package has been published the
+# directory is a git working tree, and removing it wholesale would take .git
+# with it.
+for d in SUBDIRS:
+    if (OUT / d).exists():
+        shutil.rmtree(OUT / d)
+for d in SUBDIRS:
     (OUT / d).mkdir(parents=True, exist_ok=True)
 
 manifest = []
@@ -105,6 +111,12 @@ for n, note in (("ref_verification_log_ress.md", "reference verification record"
 for p in sorted((SCC / "latex_ress").glob("*.tex")):
     put(p, "manuscript", "manuscript source")
 put(SCC / "latex_ress" / "myref_ress.bib", "manuscript", "bibliography")
+# The .tex files reference figures as figures/FigN_*.pdf relative to the
+# manuscript directory, so the package carries a copy there as well. Without it
+# the deposited sources do not compile from the archive as laid out.
+(OUT / "manuscript" / "figures").mkdir(parents=True, exist_ok=True)
+for p in sorted((SCC / "latex_ress" / "figures").glob("*.pdf")):
+    put(p, "manuscript/figures", "figure as referenced by the manuscript source")
 
 total = sum(m["bytes"] for m in manifest)
 json.dump({"files": len(manifest), "total_bytes": total,
