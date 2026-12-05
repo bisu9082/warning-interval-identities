@@ -1,6 +1,6 @@
 {
-  "files": 110,
-  "total_bytes": 12170939,
+  "files": 111,
+  "total_bytes": 12172656,
   "total_mb": 11.6,
   "entries": [
     {
@@ -149,8 +149,8 @@
     },
     {
       "path": "analysis/build_repo.py",
-      "bytes": 6378,
-      "sha256_16": "f865eb533fddaf4f",
+      "bytes": 6468,
+      "sha256_16": "9b5dee2791457c37",
       "note": "this assembler"
     },
     {
@@ -512,6 +512,12 @@
       "bytes": 4061,
       "sha256_16": "e56daf5d79b54181",
       "note": "venue decision record"
+    },
+    {
+      "path": "docs/RELATION_TO_FSJ.md",
+      "bytes": 1627,
+      "sha256_16": "7a53726e748911ee",
+      "note": "relation to the earlier fire-safety manuscript"
     },
     {
       "path": "manuscript/fig1_corpus.tex",

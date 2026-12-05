@@ -104,7 +104,8 @@ put(SCC / "check_dictionary.py", "dictionary",
 # --- docs ----------------------------------------------------------------
 for n, note in (("ref_verification_log_ress.md", "reference verification record"),
                 ("RESS_SCOPE_PANEL.md", "scope decisions and their basis"),
-                ("TARGET_DECISION.md", "venue decision record")):
+                ("TARGET_DECISION.md", "venue decision record"),
+                ("RELATION_TO_FSJ.md", "relation to the earlier fire-safety manuscript")):
     put(SCC / n, "docs", note)
 
 # --- manuscript sources --------------------------------------------------
